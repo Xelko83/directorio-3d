@@ -276,9 +276,9 @@ const THEMES={
   cat:{ropa:'#ff9fb2',calzado:'#ffc47e',comida:'#ffd95c',salud:'#7fd9a8',belleza:'#f3a6e0',hogar:'#c9ad8d',tecnologia:'#80b9ff',regalos:'#ffb07a',servicios:'#aab6c4',entretenimiento:'#b9a0ff'},hemi:[0xffffff,0x9aa8b5,.66],sun:[0xffffff,.55],sw:['#80b9ff','#ff9fb2']},
  maqueta:{es:'Maqueta',en:'Model',bg:'#f1f1ee',ground:'#e8e8e4',siteO:.5,slab:'#fbfbf9',side:'#e2e2de',tile:'#f8f8f5',tileL:'#ededE9',med:'#f1f1ed',medL:'#dadad4',mur:'#bcbcb5',lin:'#dcdcd5',wall:'#ffffff',dim:'#efefeb',edge:'#deded8',edgeO:.9,
   cat:{ropa:'#fbfbf8',calzado:'#fbfbf8',comida:'#fbfbf8',salud:'#fbfbf8',belleza:'#fbfbf8',hogar:'#fbfbf8',tecnologia:'#fbfbf8',regalos:'#fbfbf8',servicios:'#fbfbf8',entretenimiento:'#fbfbf8'},hemi:[0xffffff,0xa6a69e,.72],sun:[0xffffff,.62],sw:['#ffffff','#cfcfc8']},
- noche:{es:'Noche',en:'Night',dark:1,bg:'#12141a',ground:'#171a21',siteO:.5,slab:'#262b35',side:'#1c2028',tile:'#242934',tileL:'#2d3340',med:'#2a2f3c',medL:'#4a5268',mur:'#5a637a',lin:'#3a4152',wall:'#3b4252',dim:'#2b303b',edge:'#8fd8ff',edgeO:.85,
+ noche:{es:'Noche',en:'Night',dark:1,bg:'#12141a',ground:'#1f232c',siteO:1,siteMur:'#c9d3e8',siteLin:'#a3afc9',siteW:3.2,slab:'#262b35',side:'#1c2028',tile:'#242934',tileL:'#2d3340',med:'#2a2f3c',medL:'#4a5268',mur:'#5a637a',lin:'#3a4152',wall:'#3b4252',dim:'#2b303b',edge:'#8fd8ff',edgeO:.85,
   cat:{ropa:'#7f5c8e',calzado:'#8e7050',comida:'#a3874b',salud:'#4f8b70',belleza:'#9c5679',hogar:'#716659',tecnologia:'#50709c',regalos:'#8c6b49',servicios:'#5d6471',entretenimiento:'#6b5b9c'},hemi:[0x93a6cc,0x1a1c24,.6],sun:[0xc4d5ff,.45],sw:['#262b35','#8fd8ff']},
- plano:{es:'Plano técnico',en:'Blueprint',dark:1,bg:'#0e3560',ground:'#0e3560',siteO:.6,slab:'#134477',side:'#0c2f55',tile:'#134477',tileL:'#1b558f',med:'#165089',medL:'#5592d2',mur:'#d4e8ff',lin:'#5f9bd8',wall:'#dcecff',dim:'#1a4f86',edge:'#ffffff',edgeO:.95,
+ plano:{es:'Plano técnico',en:'Blueprint',dark:1,bg:'#0e3560',ground:'#124174',siteO:1,siteMur:'#e3efff',siteLin:'#a9cdf5',siteW:2.6,slab:'#134477',side:'#0c2f55',tile:'#134477',tileL:'#1b558f',med:'#165089',medL:'#5592d2',mur:'#d4e8ff',lin:'#5f9bd8',wall:'#dcecff',dim:'#1a4f86',edge:'#ffffff',edgeO:.95,
   cat:{ropa:'#3577c2',calzado:'#2f6fb5',comida:'#3a80cc',salud:'#2c73b8',belleza:'#3a7ac4',hogar:'#2a68ab',tecnologia:'#3784d1',regalos:'#3075bd',servicios:'#2a66a6',entretenimiento:'#3a7fc9'},hemi:[0xdfefff,0x0e2c50,.78],sun:[0xffffff,.35],sw:['#134477','#d4e8ff']}};
 let TH=THEMES.calido;try{const t=localStorage.getItem('mall3d-style');if(THEMES[t])TH=THEMES[t]}catch(e){}
 const hemi=new THREE.HemisphereLight(TH.hemi[0],TH.hemi[1],TH.hemi[2]);scene.add(hemi);
@@ -308,7 +308,7 @@ const finish=(x,f,k)=>{const P=(X,Z)=>[(X-BX0)*k,(Z-BZ0)*k];
  x.restore()};
 const planTex=(f,bg)=>{const c=document.createElement('canvas'),k=22;c.width=BW*k;c.height=BD*k;const x=c.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);finish(x,f,k)}x.lineJoin=x.lineCap='round';
  for(const pl of PF[f].lines.split(';')){const a=pl.split(' ');const m=a[0]==='m';let X=0,Z=0;x.beginPath();for(let i=1;i<a.length;i++){const [dx,dz]=a[i].split(',');X+=+dx;Z+=+dz;const px=(X/10-BX0)*k,pz=(Z/10-BZ0)*k;i===1?x.moveTo(px,pz):x.lineTo(px,pz)}
-  x.strokeStyle=m?TH.mur:TH.lin;x.lineWidth=m?3:1.3;x.stroke()}
+  x.strokeStyle=bg?(m?TH.mur:TH.lin):(m?TH.siteMur||TH.mur:TH.siteLin||TH.lin);x.lineWidth=(m?3:1.3)*(bg?1:TH.siteW||1);x.stroke()}
  const t=new THREE.CanvasTexture(c);t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.encoding=THREE.sRGBEncoding;return t};
 const site=new THREE.Group();scene.add(site);site.position.y=-SLAB-.02;
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(900,900),mat(TH.ground,{roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.02;ground.receiveShadow=true;site.add(ground);
