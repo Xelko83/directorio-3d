@@ -302,9 +302,10 @@ for(const f of LVS){
  // muro perimetral bajo
  const n=F.slab.length;for(let i=0;i<n;i++){const [x1,z1]=F.slab[i],[x2,z2]=F.slab[(i+1)%n],L=Math.hypot(x2-x1,z2-z1);if(L<.3)continue;
   const w=new THREE.Mesh(new THREE.BoxGeometry(L+.3,1,.3),mat('#ffffff'));w.position.set((x1+x2)/2,.5,(z1+z2)/2);w.rotation.y=-Math.atan2(z2-z1,x2-x1);w.castShadow=true;w.receiveShadow=true;g.add(w)}
- if(F.hole){const [hx,hz,hr]=F.hole;
-  const glass=new THREE.Mesh(new THREE.CylinderGeometry(hr,hr,1.1,96,1,true),new THREE.MeshStandardMaterial({color:0xcfe3ea,transparent:true,opacity:.32,roughness:.1,side:THREE.DoubleSide,depthWrite:false}));glass.position.set(hx,.55,hz);g.add(glass);
-  const rail=new THREE.Mesh(new THREE.TorusGeometry(hr,.09,8,128),mat('#ffffff',{roughness:.4}));rail.rotation.x=Math.PI/2;rail.position.set(hx,1.12,hz);g.add(rail)}
+ if(F.hole){const [hx,hz,hr]=F.hole,GAPA=Math.asin(2.4/hr);
+  const glass=new THREE.Mesh(new THREE.CylinderGeometry(hr,hr,1.1,96,1,true,Math.PI+GAPA,Math.PI*2-2*GAPA),new THREE.MeshStandardMaterial({color:0xcfe3ea,transparent:true,opacity:.32,roughness:.1,side:THREE.DoubleSide,depthWrite:false}));glass.position.set(hx,.55,hz);g.add(glass);
+  const arc=[];for(let i=0;i<=128;i++){const t=Math.PI+GAPA+(Math.PI*2-2*GAPA)*i/128;arc.push(new THREE.Vector3(hr*Math.sin(t),0,hr*Math.cos(t)))}
+  const rail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arc),128,.09,8,false),mat('#ffffff',{roughness:.4}));rail.position.set(hx,1.12,hz);g.add(rail)}
 }
 // Escaleras eléctricas del atrio (planta baja → planta alta)
 {const z1=-5.7,z2=-14.6,len=Math.hypot(z2-z1,GAP),ang=Math.atan2(GAP,z1-z2);
