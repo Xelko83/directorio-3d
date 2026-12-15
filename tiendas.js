@@ -63,3 +63,73 @@ window.TIENDAS = [
   {"nombre":"Totto - Totto Tú","categoria":"ropa","pisoMapa":2,"local":"L1-04 / L1-05 / L1-06","pisoReal":"Piso 1","logo":"logos/13.png","foto":"fotos/13.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3004297404","instagram":"https://www.instagram.com/tottobrand","web":"https://co.totto.com/","ficha":"https://unicentrodearmenia.com/tienda/totto/","descripcion":["ropa, maletines y accesorios","clothing, bags and accessories"],"forma":[[-29.72,30.04],[-13.42,30.04],[-13.42,19.24],[-15.12,19.24],[-28.92,19.24],[-31.42,21.74],[-30.33,25.24]]},
   {"nombre":"Velez","categoria":"calzado","pisoMapa":2,"local":"L1-33 / L1-34 / L1-35","pisoReal":"Piso 1","logo":"logos/32.png","foto":"fotos/32.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3148745674","instagram":"https://www.instagram.com/velezartisan","web":"https://www.velez.com.co/","ficha":"https://unicentrodearmenia.com/tienda/velez/","descripcion":["calzado, bolsos y accesorios","shoes, bags and accessories"],"forma":[[-4.12,30.04],[4.58,30.04],[4.58,21.24],[4.37,21.24],[0.67,21.84],[-4.12,21.64]]},
 ];
+
+// ============================================================
+//  PALABRAS DE BÚSQUEDA POR CATEGORÍA
+//  Si alguien busca una de estas palabras, salen las tiendas de esa categoría.
+//  Ej.: buscar "zapatos" muestra todas las tiendas de "calzado".
+//  Agrega o quita palabras entre comillas, separadas por comas.
+//  No importan mayúsculas, tildes ni plurales ("zapato" y "zapatos" valen igual).
+//  Para palabras de una sola tienda, usa su campo "descripcion" o agrégale
+//  un campo "palabras":"jeans, camisas" en su línea.
+// ============================================================
+window.PALABRAS = {
+  ropa: [
+    "ropa", "ropita", "moda", "camisa", "camiseta", "camisilla", "blusa", "pantalón", "jean", "bluyín", "vestido", "falda",
+    "chaqueta", "chaleco", "buzo", "saco", "suéter", "sudadera", "pantaloneta", "bermuda", "overol", "enterizo",
+    "ropa interior", "lencería", "calzoncillos", "calzones", "bóxer", "sostén", "brasier", "faja", "medias", "pijama",
+    "vestido de baño", "traje", "vestido elegante", "ropa deportiva", "uniforme", "bufanda", "ruana", "pañoleta", "gorra", "sombrero",
+    "ropa de bebé", "ropa infantil", "ropa para niños", "dama", "caballero", "hombre", "mujer", "señora", "señor",
+    "clothing", "shirt", "pants", "dress"
+  ],
+  calzado: [
+    "zapatos", "calzado", "tenis", "botas", "botines", "sandalias", "chanclas", "cotizas", "alpargatas", "tacones", "zapatillas",
+    "mocasines", "pantuflas", "babuchas", "zapatos cómodos", "zapatos ortopédicos", "plantillas", "guayos",
+    "bolsos", "bolso de mano", "cartera", "maleta", "maletín", "morral", "mochila", "canguro", "riñonera", "billetera", "monedero",
+    "correa", "cinturón", "shoes", "sneakers", "bag"
+  ],
+  comida: [
+    "comida", "comer", "hambre", "restaurante", "almuerzo", "almorzar", "desayuno", "desayunar", "comida rápida", "corrientazo",
+    "hamburguesa", "perro caliente", "pizza", "pollo", "pollo asado", "sopa", "empanadas", "arepa", "buñuelos", "pandebono",
+    "almojábana", "onces", "café", "tinto", "aromática", "chocolate", "postre", "helado", "dulces", "galletas", "donas",
+    "panadería", "pan", "pasteles", "torta", "ponqué", "jugo", "gaseosa", "agua", "bebidas", "snack", "mecato",
+    "mercado", "mercar", "supermercado", "víveres", "frutas", "verduras", "food", "coffee"
+  ],
+  salud: [
+    "droguería", "farmacia", "medicamentos", "medicinas", "remedios", "pastillas", "fórmula médica", "vitaminas", "suplementos",
+    "naturista", "productos naturales", "plantas medicinales", "tensiómetro", "presión", "glucómetro", "azúcar", "termómetro",
+    "curitas", "alcohol", "pañales", "pañales para adulto", "óptica", "gafas", "anteojos", "lentes", "gafas para leer",
+    "monturas", "examen de la vista", "salud", "pharmacy"
+  ],
+  belleza: [
+    "belleza", "maquillaje", "perfume", "perfumería", "fragancia", "colonia", "loción", "desodorante", "cremas",
+    "crema para la cara", "protector solar", "bloqueador", "cosméticos", "esmalte", "uñas", "manicure", "pedicure",
+    "peluquería", "barbería", "corte de pelo", "cabello", "champú", "tinte", "tintura para el pelo", "spa", "piel", "makeup"
+  ],
+  hogar: [
+    "hogar", "casa", "colchón", "cama", "almohada", "sábanas", "cobijas", "colcha", "toallas", "cortinas", "muebles",
+    "cocina", "ollas", "vajilla", "platos", "decoración", "mascotas", "perro", "gato", "comida para perro", "concentrado",
+    "veterinaria", "home"
+  ],
+  tecnologia: [
+    "celular", "teléfono", "teléfono celular", "smartphone", "chip", "sim", "recarga", "minutos", "plan de celular",
+    "arreglar celular", "pantalla", "cargador", "cable", "batería", "audífonos", "computador", "portátil", "impresora",
+    "tablet", "videojuegos", "consola", "televisor", "radio", "nevera", "lavadora", "estufa", "licuadora", "plancha",
+    "ventilador", "electrodomésticos", "apple", "iphone", "reparación", "tecnología", "phone"
+  ],
+  regalos: [
+    "joyas", "joyería", "oro", "anillo", "argollas", "argolla de matrimonio", "cadena", "collar", "aretes", "pulsera",
+    "reloj", "pila de reloj", "arreglar reloj", "regalo", "regalo para la mamá", "detalles", "cumpleaños", "bisutería",
+    "accesorios", "gift", "watch"
+  ],
+  servicios: [
+    "banco", "cajero", "cajero automático", "plata", "sacar plata", "saco plata", "sacar dinero", "saco dinero", "dinero", "retirar", "consignar", "consignación",
+    "pagar recibos", "pagar servicios", "pensión", "cobrar pensión", "giros", "enviar dinero", "recibir dinero", "tarjeta",
+    "cuenta", "crédito", "préstamo", "pagos", "viajes", "viajar", "pasajes", "tiquetes", "aerolínea", "avión", "vuelos",
+    "agencia de viajes", "seguros", "trámites", "atm", "bank"
+  ],
+  entretenimiento: [
+    "juegos", "jugar", "casino", "maquinitas", "tragamonedas", "bingo", "diversión", "cine", "película", "parque",
+    "juguetes", "niños", "entretenimiento", "games"
+  ]
+};

@@ -75,6 +75,7 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 | `horario`, `telefono`, `instagram`, `web` | Texto. Separa varios teléfonos con `" / "`. Si dejas uno vacío (`""`), esa fila no aparece en la ficha. |
 | `ficha` | Enlace a la página de la tienda en la web del centro comercial. Déjalo vacío (`""`) si no tiene. |
 | `descripcion` | `["en español","in English"]`. Sirve para la búsqueda: si alguien escribe "zapatos" y la descripción lo dice, la tienda aparece. |
+| `palabras` (opcional) | Palabras extra para que la búsqueda encuentre esta tienda, separadas por comas. Por ejemplo: `"palabras":"corbatas, smoking",` (ponlo antes de `"forma"`). |
 | `forma` | Las esquinas del local en el plano, en metros. **No la escribas a mano**: cópiala de otra tienda o dibújala con el modo editor (sección 7). |
 
 **Reglas de escritura (las que más fallan):**
@@ -105,6 +106,34 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 ### Quitar una tienda
 
 Borra **su línea completa**, desde `{` hasta `},`. Su espacio queda vacío en el mapa.
+
+### Mejorar la búsqueda
+
+La búsqueda está pensada para cualquier persona, incluidos adultos mayores que no conocen los nombres de las marcas. Entiende:
+
+- **El nombre de la tienda**, aunque se escriba sin tildes, con otras mayúsculas o en plural.
+- **Palabras de todos los días.** Al buscar `zapatos` salen las tiendas de calzado; con `pastillas` o `la presión`, las droguerías;
+  con `sacar plata` o `cobrar la pensión`, los bancos; con `tinto` u `onces`, las de comida.
+  Estas palabras están **al final de `tiendas.js`**, en el bloque `window.PALABRAS`, con una lista por categoría.
+  Para agregar una palabra, escríbela entre comillas y sepárala de las demás con una coma. Por ejemplo:
+  `calzado: ["zapatos", "tenis", "guayos"],`
+- **Frases completas.** `dónde venden zapatos` o `quiero comprar tenis` funcionan igual que `zapatos` o `tenis`:
+  se ignoran las palabras de relleno ("dónde", "venden", "quiero", "comprar", "por favor"…).
+  Si en la lista pones una frase de varias palabras, como `"comida para perro"`, solo cuenta cuando se escribe completa.
+  Así, buscar `comida` no saca las tiendas de mascotas.
+- **Errores de escritura.** Si alguien escribe `ofcors`, sale **"¿Quisiste decir Offcorss?"** y se muestran sus resultados.
+  También funciona dentro de frases: `donde venden sapatos` sugiere **zapatos**.
+  Esto funciona solo: usa los nombres de las tiendas y las palabras de producto, así que no hay que configurar nada.
+- **Números de local, escritos de muchas formas.** Para el local L1-02 sirven `L1-02`, `l102`, `1-02`, `1 02`, `102`,
+  `02 piso 1`, `local 2 del primer piso` y `piso 1 local 02`. Para los del sótano: `S1-07`, `s107` o `sótano 1 local 07`.
+  `piso 2` o `sótano 1` sin número muestran todas las tiendas de ese piso. Esto sale solo del campo `local` de cada tienda:
+  no hay que escribir nada más.
+- **Si lo buscado está en otro piso**, el mapa cambia solo a ese piso.
+- **Si no encuentra nada**, en vez de dejar la lista vacía, invita a probar con otra palabra (como "zapatos" o "droguería")
+  o a tocar una categoría.
+
+Si quieres que **una sola tienda** salga con ciertas palabras (por ejemplo, Arturo Calle al buscar `corbatas`),
+agrégale el campo `palabras` en su línea (sección 4).
 
 ### Poner otra tienda en el mismo local
 
@@ -186,6 +215,59 @@ Antes de empezar, haz una copia de `index.html`. Luego busca con **Ctrl + F** el
 | Los textos de la pantalla (en español y en inglés) | `const T={` |
 | Dónde está el punto "Estás aquí" | `const PIN=` (usa las mismas coordenadas que da el modo editor) |
 
+### Cómo se hizo la búsqueda
+
+El código de la búsqueda está en `index.html`. Para encontrarlo, busca `// ---- Búsqueda`. Funciona en cinco pasos:
+
+1. **Se prepara cada tienda (al abrir la página).** Para cada tienda se juntan en una lista sus palabras:
+   - las del nombre,
+   - las de `descripcion`,
+   - el nombre de su categoría,
+   - las palabras **sueltas** de su categoría en `window.PALABRAS`,
+   - su campo `palabras`, si lo tiene,
+   - su número de local.
+
+   Las **frases** de varias palabras de `window.PALABRAS` (como `"sacar plata"`) se guardan aparte (`s.phrases`) y solo cuentan completas.
+
+   Todo se pasa a minúsculas y sin tildes (función `norm`), se parte en palabras (`toks`) y se le quita el
+   plural (`stem`): `zapatos` → `zapato`, `relojes` → `reloj`, `celulares` → `celular`.
+2. **Si lo escrito parece un número de local, se busca solo por número (`parseUnit` y `unitMatch`).**
+   - Cada código del campo `local` se guarda en partes (`unitOf`): tipo (`l` local, `b` isla o módulo, `s` sótano),
+     piso y número con dos cifras. Así, `L1-02` queda como tipo `l`, piso `1`, número `02`.
+   - Lo escrito se lee de la misma forma. Se entienden `piso 1`, `nivel 1`, `primer`/`segundo`/`tercer piso` y `sótano`,
+     y se ignoran palabras como "local", "del" o "número". Si quedan tres cifras o más, como `102`, la primera es el piso
+     y el resto el número.
+   - Si no dice "sótano" ni empieza por `s`, no se muestran locales del sótano.
+   - Si no hay ninguna tienda con ese número, se muestra el texto de `nounit:` (en `const T={`).
+3. **Se compara lo que escribe el cliente (`qMatch`).**
+   - Lo escrito pasa por el mismo arreglo, y además se le quitan las palabras de relleno. La lista de relleno está en
+     `const STOP=` ("dónde", "venden", "quiero", "comprar", "por favor"…). Si notas que la gente escribe otra palabra
+     que estorba, agrégala ahí, separada con un espacio.
+   - Si lo escrito contiene una frase de la tienda, esa frase se da por encontrada.
+   - Una tienda aparece si su nombre o su local contienen lo escrito (así funciona buscar `L2-48`), **o** si
+     **cada** palabra que queda coincide con una de sus palabras, o es el comienzo de una de ellas si tiene
+     3 letras o más (`camis` encuentra `camisa`).
+4. **Si ninguna tienda coincide, se busca qué quiso decir (`suggest`).** Prueba en este orden:
+   1. **Todo lo escrito junto**, comparado con los nombres de las tiendas, las palabras de `window.PALABRAS` y las
+      categorías (`closest`). Así `arturo cale` sugiere Arturo Calle.
+   2. **Palabra por palabra**, sin las de relleno: cada palabra que no da resultados se cambia por la más parecida.
+      Así `donde venden sapatos` sugiere zapatos.
+   3. Si las palabras juntas no dan nada, **la primera palabra que sí da resultados**, primero las bien escritas.
+      Así `tenis blancos baratos` sugiere tenis.
+
+   Para medir el parecido se usa la "distancia de edición" (`dist`): cuántas letras hay que agregar, quitar,
+   cambiar o voltear para pasar de una palabra a la otra. De `ofcors` a `offcorss` hay 2. Se acepta una palabra parecida
+   si la distancia es como máximo un tercio de sus letras (mínimo 1). Así `ofcors` (6 letras) acepta hasta 2 errores,
+   pero `xyzqw` no se parece a nada y no sugiere nada.
+5. **Se muestran los resultados.**
+   - El texto "¿Quisiste decir…?" sale de `dym:`, dentro de `const T={` (hay una versión en español y otra en inglés).
+     Su aspecto está en el estilo `.dym`. La lista y el mapa muestran los resultados de la sugerencia, y al tocarla
+     se cambia lo escrito por la palabra correcta.
+   - Si no hay nada, se muestra el texto de `nothing:`, también dentro de `const T={`.
+
+Para que sugiera **más o menos** cosas, cambia el `.34` (un tercio) de la función `closest`. Si subes el número, perdona
+más errores pero puede sugerir cosas que no son. Si lo bajas, se vuelve más estricta.
+
 **Para agregar una categoría nueva** hay que cambiar los tres primeros sitios de la tabla, usando el mismo
 nombre corto en todos (por ejemplo `mascotas`). Si no estás seguro, mejor usa una de las categorías que ya hay.
 
@@ -198,11 +280,16 @@ nombre corto en todos (por ejemplo `mascotas`). Si no estás seguro, mejor usa u
 
 1. **Sale la franja roja "No se pudo leer tiendas.js":** abre `tiendas.js` en Visual Studio Code. La línea con
    el error aparece subrayada en rojo. Revisa que termine en `},` y que no falte ninguna comilla.
-2. **Una tienda no aparece:** revisa que `pisoMapa` sea `1` o `2` (sin comillas) y que `forma` tenga
-   al menos 3 esquinas.
+2. **Una tienda no aparece:** el mapa se salta las tiendas mal escritas para no romperse. Si abres
+   `index.html` desde tu computador (o con `?editar`), sale una **franja café** con el nombre de cada tienda
+   que no se muestra y el motivo: falta `nombre`, `pisoMapa` no es `1` ni `2`, o `forma` no tiene al menos
+   3 esquinas con números. Los clientes no ven esa franja. Tócala para cerrarla.
 3. **Sale un ícono en vez del logo:** la ruta de `logo` no coincide con el nombre del archivo.
-   Revisa las mayúsculas, la extensión (`.png` o `.jpg`) y las tildes.
-4. **Quieres volver atrás:** en GitHub Desktop, haz clic derecho sobre el archivo y escoge **Discard changes**.
+   Revisa las mayúsculas, la extensión (`.png` o `.jpg`) y las tildes. El mapa pone solo el ícono de la
+   categoría mientras tanto, para que no se vea una imagen rota.
+4. **Instagram o sitio web escritos a medias:** puedes poner `@koaj` o `koaj.co` y el mapa arma el enlace
+   completo. Los teléfonos pueden ir con o sin comillas.
+5. **Quieres volver atrás:** en GitHub Desktop, haz clic derecho sobre el archivo y escoge **Discard changes**.
    El archivo vuelve a como estaba en la última versión que subiste.
 
 ---
