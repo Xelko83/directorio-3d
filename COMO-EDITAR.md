@@ -1,0 +1,238 @@
+# Cómo editar el directorio por tu cuenta
+
+Esta guía sirve para cambiar tiendas, logos, fotos y datos **sin tocar la parte del 3D**.
+Casi todo se hace en un solo archivo: **`tiendas.js`**.
+
+---
+
+## 1. Lo que necesitas (una sola vez)
+
+| Programa | Para qué | Dónde |
+|---|---|---|
+| **Visual Studio Code** (gratis) | Abrir y editar los archivos. Marca en rojo si te falta una coma. | code.visualstudio.com |
+| **GitHub Desktop** (gratis) | Subir los cambios a internet y deshacer errores. | desktop.github.com |
+| **Python** (ya lo tienes) | Solo para traer los datos nuevos de la página web (sección 8). | — |
+
+En Visual Studio Code: **Archivo → Abrir carpeta…** y escoge la carpeta `Prototipo`.
+A la izquierda verás todos los archivos.
+
+---
+
+## 2. Qué hay en la carpeta
+
+| Archivo o carpeta | Qué es | ¿Lo editas? |
+|---|---|---|
+| `tiendas.js` | **La lista de tiendas**: nombre, local, logo, foto, horario, teléfono, forma en el plano… | **Sí, aquí se hace casi todo** |
+| `logos/` | Los logos (imágenes `.png`). | Sí: agrega o cambia imágenes |
+| `fotos/` | Las fotos de los locales (`.jpg`). | Sí: agrega o cambia imágenes |
+| `index.html` | El programa: el 3D, los botones, los colores. | Solo para cambios avanzados (sección 9) |
+| `libs/`, `fonts/` | El motor 3D y el tipo de letra. | **No** |
+| `locales-unicentro/` | Tus Excel y los scripts que leen la página web. **No se sube a internet.** | Solo para correr los scripts |
+
+---
+
+## 3. Ver tus cambios
+
+1. Guarda el archivo en Visual Studio Code (**Ctrl + S**).
+2. Abre `index.html` con doble clic. Si ya está abierto, presiona **F5** en el navegador.
+
+> **Si sale una franja roja arriba que dice "No se pudo leer tiendas.js"**, el último cambio
+> dañó el archivo. Casi siempre es una **coma**, una **comilla** o un **corchete** que falta.
+> Mira la sección 10.
+
+---
+
+## 4. Cómo es una tienda en `tiendas.js`
+
+Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas para que se lea mejor:
+
+```js
+{"nombre":"Koaj",
+ "categoria":"ropa",
+ "pisoMapa":1,
+ "local":"L1-24 / L1-25 / L1-26",
+ "pisoReal":"Piso 1",
+ "logo":"logos/28.png",
+ "foto":"fotos/28.jpg",
+ "horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.",
+ "telefono":"3216162581 / 7482847",
+ "instagram":"https://www.instagram.com/modakoaj",
+ "web":"https://www.koaj.co/",
+ "ficha":"https://unicentrodearmenia.com/tienda/koaj/",
+ "descripcion":["ropa","clothing"],
+ "forma":[[30.22,13.14],[38.72,13.14],[38.72,-4.26],[30.22,-4.26]]},
+```
+
+| Campo | Qué poner |
+|---|---|
+| `nombre` | El nombre que se ve en el mapa y en la lista. |
+| `categoria` | Una de estas, **exactamente así** (en minúscula y sin tilde): `ropa`, `calzado`, `comida`, `salud`, `belleza`, `hogar`, `tecnologia`, `regalos`, `servicios`, `entretenimiento`. |
+| `pisoMapa` | `1` o `2`: en qué piso del mapa 3D se dibuja. Va **sin comillas**. |
+| `local` | El número de local, como texto. Si son varios: `"L2-48 / L2-49"`. |
+| `pisoReal` | El piso que dice la ficha, por ejemplo `"Piso 2"` o `"Sótano 1"`. Si lo dejas vacío (`""`), se usa el piso del mapa. |
+| `logo` | Ruta del logo, por ejemplo `"logos/koaj.png"`. Si lo dejas vacío (`""`), sale un ícono de la categoría. |
+| `foto` | Ruta de la foto, por ejemplo `"fotos/koaj.jpg"`. Si la dejas vacía (`""`), la ficha sale sin foto. |
+| `horario`, `telefono`, `instagram`, `web` | Texto. Separa varios teléfonos con `" / "`. Si dejas uno vacío (`""`), esa fila no aparece en la ficha. |
+| `ficha` | Enlace a la página de la tienda en la web del centro comercial. Déjalo vacío (`""`) si no tiene. |
+| `descripcion` | `["en español","in English"]`. Sirve para la búsqueda: si alguien escribe "zapatos" y la descripción lo dice, la tienda aparece. |
+| `forma` | Las esquinas del local en el plano, en metros. **No la escribas a mano**: cópiala de otra tienda o dibújala con el modo editor (sección 7). |
+
+**Reglas de escritura (las que más fallan):**
+
+- Todo texto va entre **comillas dobles**: `"así"`. Nunca uses comillas simples ni las comillas “curvas” de Word.
+- Cada línea de tienda **termina en `},`** (llave y coma).
+- Si un texto lleva comillas dobles adentro, escríbelas como `\"`.
+- Las rutas usan **`/`**, no `\`. Por ejemplo: `"logos/koaj.png"`.
+
+---
+
+## 5. Tareas comunes
+
+### Cambiar un dato (horario, teléfono, nombre…)
+
+1. En `tiendas.js`, presiona **Ctrl + F** y escribe el nombre de la tienda.
+2. Cambia solo el texto que está **entre comillas**.
+3. Guarda y recarga `index.html`.
+
+### Cambiar el logo o la foto
+
+1. Copia la imagen nueva en la carpeta `logos/` o `fotos/`:
+   - Logo: archivo `.png`, cuadrado si se puede, de unos 256 × 256 píxeles, con fondo blanco o transparente.
+   - Foto: archivo `.jpg`, horizontal, de unos 720 píxeles de ancho (así pesa poco y carga rápido).
+   - El nombre del archivo va **sin espacios ni tildes**: `dolce-damore.jpg`, no `Dolce D'Amore.jpg`.
+2. En la línea de la tienda, cambia `"logo":"..."` o `"foto":"..."` por la ruta nueva.
+
+### Quitar una tienda
+
+Borra **su línea completa**, desde `{` hasta `},`. Su espacio queda vacío en el mapa.
+
+### Poner otra tienda en el mismo local
+
+Es lo más común cuando una tienda cierra y llega otra:
+
+1. Busca la línea de la tienda que se va.
+2. Cambia `nombre`, `categoria`, `local`, `logo`, `foto`, `horario`, `telefono`, `instagram`, `web`, `ficha` y `descripcion`.
+3. **No cambies** `pisoMapa` ni `forma`: así la tienda nueva queda en el mismo espacio del mapa.
+
+---
+
+## 6. Agregar una tienda nueva
+
+1. Copia la línea completa de una tienda parecida y pégala **debajo de cualquier otra línea de tienda**, antes de la línea final `];`.
+2. Cambia los datos (mira la sección 4).
+3. Dibuja su forma con el modo editor (sección 7). En la línea nueva, cambia `"pisoMapa":…,"forma":[…]` por lo que copiaste.
+4. Guarda y recarga.
+
+> Ojo: el mapa es un **plano de ejemplo**. Si pones una tienda encima de otra, se verán montadas.
+> Dibuja la forma en un espacio libre del piso.
+
+---
+
+## 7. Modo editor: dibujar dónde va un local
+
+1. Abre `index.html`. En la barra de direcciones del navegador, agrega **`?editar`** al final
+   (queda algo como `…/Prototipo/index.html?editar`) y presiona Enter.
+2. Escoge el piso a la derecha: **Piso 1** o **Piso 2**.
+3. Haz clic en el piso del mapa, en **cada esquina del local y en orden**, como si recorrieras el borde.
+   Se va dibujando una línea roja.
+   - Puedes mover y acercar el mapa entre un clic y otro: al arrastrar no se marcan puntos.
+   - **Quitar último** borra la última esquina. **Borrar todo** empieza de nuevo.
+   - Si cambias de piso, el dibujo empieza de cero.
+4. Cuando tengas todas las esquinas, presiona **Copiar**. Se copia algo así:
+   `"pisoMapa":1,"forma":[[62,8],[72,8],[72,16],[62,16]]`
+5. Pégalo en la línea de la tienda, en lugar de su `"pisoMapa":…,"forma":[…]`.
+
+Para volver al mapa normal, quita `?editar` de la dirección.
+
+---
+
+## 8. Actualizar con la página web del centro comercial
+
+Esto vuelve a traer de la página web el horario, los teléfonos, Instagram, el sitio web, el local y la foto
+de las tiendas que ya están en `tiendas.js`. Tarda unos 2 o 3 minutos.
+
+Abre una terminal (en Visual Studio Code: **Terminal → Nueva terminal**) y escribe estos tres comandos, uno por uno:
+
+```powershell
+cd locales-unicentro
+```
+
+```powershell
+py extraer_web.py
+```
+
+```powershell
+py web_a_prototipo.py
+```
+
+- El segundo comando lee toda la página y arma el Excel `locales-unicentro/web/Locales según página web.xlsx`.
+- El tercero pasa esos datos a `tiendas.js`.
+- Al final te dice **qué tiendas ya no están en la página**, para que las quites o las cambies a mano.
+  También te dice cuántas tiendas de la página no están en el mapa, por si quieres agregar alguna (sección 6).
+- Los scripts no borran ni agregan tiendas por su cuenta: eso lo decides tú.
+
+---
+
+## 9. Cambios avanzados (en `index.html`)
+
+Antes de empezar, haz una copia de `index.html`. Luego busca con **Ctrl + F** el texto de la derecha:
+
+| Quieres cambiar… | Busca en `index.html` |
+|---|---|
+| Los nombres de las categorías | `const CATS=` |
+| Los íconos de las categorías | `const I={` |
+| Los colores de cada categoría en el mapa | `const CAT=`, y también dentro de `const THEMES=` (cada estilo tiene su propio `cat:`) |
+| Los estilos del mapa (Cálido, Noche…) | `const THEMES=` |
+| Los textos de la pantalla (en español y en inglés) | `const T={` |
+| Dónde está el punto "Estás aquí" | `const PIN=` (usa las mismas coordenadas que da el modo editor) |
+
+**Para agregar una categoría nueva** hay que cambiar los tres primeros sitios de la tabla, usando el mismo
+nombre corto en todos (por ejemplo `mascotas`). Si no estás seguro, mejor usa una de las categorías que ya hay.
+
+**Para agregar un tercer piso o cambiar el plano** no basta con cambiar datos: el plano viene de un dibujo
+(`Mall.dwg`) que se convirtió en coordenadas. Para eso sí conviene pedir ayuda.
+
+---
+
+## 10. Si algo se daña
+
+1. **Sale la franja roja "No se pudo leer tiendas.js":** abre `tiendas.js` en Visual Studio Code. La línea con
+   el error aparece subrayada en rojo. Revisa que termine en `},` y que no falte ninguna comilla.
+2. **Una tienda no aparece:** revisa que `pisoMapa` sea `1` o `2` (sin comillas) y que `forma` tenga
+   al menos 3 esquinas.
+3. **Sale un ícono en vez del logo:** la ruta de `logo` no coincide con el nombre del archivo.
+   Revisa las mayúsculas, la extensión (`.png` o `.jpg`) y las tildes.
+4. **Quieres volver atrás:** en GitHub Desktop, haz clic derecho sobre el archivo y escoge **Discard changes**.
+   El archivo vuelve a como estaba en la última versión que subiste.
+
+---
+
+## 11. Subir los cambios a internet
+
+La versión pública está en **https://xelko83.github.io/directorio-3d/**. Se actualiza sola
+1 o 2 minutos después de que subes los cambios.
+
+**Con GitHub Desktop**
+
+1. La primera vez: **File → Add local repository…** y escoge la carpeta `Prototipo`.
+2. A la izquierda verás los archivos que cambiaste. Revisa que sean los que esperas.
+3. Abajo a la izquierda, escribe un resumen corto (por ejemplo, "Cambia horario de Koaj") y
+   presiona **Commit to main**.
+4. Arriba, presiona **Push origin**.
+
+**Con la terminal**, desde la carpeta `Prototipo`, escribe estos comandos uno por uno:
+
+```powershell
+git add -A
+```
+
+```powershell
+git commit -m "Cambia horario de Koaj"
+```
+
+```powershell
+git push
+```
+
+> La carpeta `locales-unicentro`, donde están tus Excel con los datos de los encargados, **nunca se sube**
+> a internet: está excluida en el archivo `.gitignore`. No la saques de ahí.

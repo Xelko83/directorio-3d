@@ -36,10 +36,18 @@ Si no tienen página web, hay servicios gratuitos donde solo arrastras la carpet
 
 - **Copia siempre la carpeta entera.** Si solo copias `index.html`, el mapa no se ve.
 - **No borres ni cambies el nombre de estas carpetas:**
+  - `tiendas.js`: la lista de tiendas con sus datos.
   - `logos`: los logos de las tiendas.
+  - `fotos`: las fotos de los locales.
   - `libs`: lo que dibuja el 3D.
   - `fonts`: el tipo de letra.
 - `PRODUCT.md` y `DESIGN.md` son notas de diseño. No los necesitas para usar el mapa.
+
+---
+
+## ¿Cómo cambio las tiendas?
+
+Lee **[COMO-EDITAR.md](COMO-EDITAR.md)**: explica cómo cambiar datos, logos y fotos, agregar o quitar tiendas, dibujar un local nuevo y subir los cambios a internet.
 
 ---
 
@@ -47,12 +55,12 @@ Si no tienen página web, hay servicios gratuitos donde solo arrastras la carpet
 
 | Parte | ¿De dónde sale? |
 |---|---|
-| Las tiendas y sus logos | Del listado del centro comercial (octubre 2022). Son 41 tiendas. |
+| Las tiendas, sus logos y fotos | De la página web del centro comercial (diciembre 2026). Son 41 tiendas. |
 | El plano de los pisos | De un plano de **ejemplo** (`Mall.dwg`). **No es el plano del centro comercial.** |
 | Dónde está cada tienda | Se ubicó en el plano según su tipo de negocio. No es su local real. |
 | Bancas, matas y postes | Son de decoración. |
 
-El mapa no muestra teléfonos, correos ni nombres de encargados.
+La ficha de cada tienda muestra los datos que la tienda publica en la página web (horario, teléfono, Instagram). No muestra correos ni nombres de encargados.
 
 ---
 
