@@ -1,2 +1,6 @@
 .claude/
 .impeccable/
+locales-unicentro/
+
+.vercel
+.env*
