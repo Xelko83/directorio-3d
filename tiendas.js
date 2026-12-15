@@ -63,3 +63,25 @@ window.TIENDAS = [
   {"nombre":"Totto - Totto Tú","categoria":"ropa","pisoMapa":2,"local":"L1-04 / L1-05 / L1-06","pisoReal":"Piso 1","logo":"logos/13.png","foto":"fotos/13.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3004297404","instagram":"https://www.instagram.com/tottobrand","web":"https://co.totto.com/","ficha":"https://unicentrodearmenia.com/tienda/totto/","descripcion":["ropa, maletines y accesorios","clothing, bags and accessories"],"forma":[[-29.72,30.04],[-13.42,30.04],[-13.42,19.24],[-15.12,19.24],[-28.92,19.24],[-31.42,21.74],[-30.33,25.24]]},
   {"nombre":"Velez","categoria":"calzado","pisoMapa":2,"local":"L1-33 / L1-34 / L1-35","pisoReal":"Piso 1","logo":"logos/32.png","foto":"fotos/32.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3148745674","instagram":"https://www.instagram.com/velezartisan","web":"https://www.velez.com.co/","ficha":"https://unicentrodearmenia.com/tienda/velez/","descripcion":["calzado, bolsos y accesorios","shoes, bags and accessories"],"forma":[[-4.12,30.04],[4.58,30.04],[4.58,21.24],[4.37,21.24],[0.67,21.84],[-4.12,21.64]]},
 ];
+
+// ============================================================
+//  PALABRAS DE BÚSQUEDA POR CATEGORÍA
+//  Si alguien busca una de estas palabras, salen las tiendas de esa categoría.
+//  Ej.: buscar "zapatos" muestra todas las tiendas de "calzado".
+//  Agrega o quita palabras entre comillas, separadas por comas.
+//  No importan mayúsculas, tildes ni plurales ("zapato" y "zapatos" valen igual).
+//  Para palabras de una sola tienda, usa su campo "descripcion" o agrégale
+//  un campo "palabras":"jeans, camisas" en su línea.
+// ============================================================
+window.PALABRAS = {
+  ropa: ["ropa", "camisa", "camiseta", "blusa", "pantalón", "jean", "vestido", "falda", "chaqueta", "buzo", "saco", "suéter", "ropa interior", "lencería", "pijama", "brasier", "bóxer", "medias", "vestido de baño", "traje", "ropa deportiva", "ropa de bebé", "ropa infantil", "niños", "dama", "caballero", "hombre", "mujer", "moda", "clothing", "shirt", "pants", "dress"],
+  calzado: ["zapatos", "calzado", "tenis", "botas", "sandalias", "chanclas", "tacones", "zapatillas", "mocasines", "bolsos", "cartera", "maleta", "morral", "mochila", "billetera", "correa", "cinturón", "shoes", "sneakers", "bag"],
+  comida: ["comida", "comer", "restaurante", "almuerzo", "hamburguesa", "pizza", "pollo", "café", "tinto", "postre", "helado", "dulces", "chocolate", "donas", "panadería", "pan", "pasteles", "torta", "empanadas", "jugo", "bebidas", "snack", "mecato", "mercado", "supermercado", "food", "coffee"],
+  salud: ["droguería", "farmacia", "medicamentos", "remedios", "vitaminas", "naturista", "óptica", "gafas", "lentes", "salud", "pharmacy"],
+  belleza: ["belleza", "maquillaje", "perfume", "perfumería", "fragancia", "cremas", "cosméticos", "uñas", "peluquería", "cabello", "spa", "piel", "makeup"],
+  hogar: ["hogar", "casa", "colchón", "almohada", "sábanas", "muebles", "cocina", "decoración", "mascotas", "perro", "gato", "home"],
+  tecnologia: ["celular", "teléfono", "smartphone", "computador", "portátil", "tablet", "audífonos", "cargador", "videojuegos", "consola", "televisor", "electrodomésticos", "apple", "iphone", "reparación", "tecnología", "phone"],
+  regalos: ["joyas", "joyería", "anillo", "collar", "aretes", "pulsera", "reloj", "regalo", "detalles", "bisutería", "accesorios", "oro", "plata", "gift", "watch"],
+  servicios: ["banco", "cajero", "dinero", "retirar", "giros", "pagos", "viajes", "tiquetes", "aerolínea", "vuelos", "seguros", "trámites", "atm", "bank"],
+  entretenimiento: ["juegos", "casino", "diversión", "cine", "parque", "entretenimiento", "games"]
+};

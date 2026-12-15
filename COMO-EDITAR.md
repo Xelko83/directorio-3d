@@ -75,6 +75,7 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 | `horario`, `telefono`, `instagram`, `web` | Texto. Separa varios teléfonos con `" / "`. Si dejas uno vacío (`""`), esa fila no aparece en la ficha. |
 | `ficha` | Enlace a la página de la tienda en la web del centro comercial. Déjalo vacío (`""`) si no tiene. |
 | `descripcion` | `["en español","in English"]`. Sirve para la búsqueda: si alguien escribe "zapatos" y la descripción lo dice, la tienda aparece. |
+| `palabras` (opcional) | Palabras extra para que la búsqueda encuentre esta tienda, separadas por comas. Por ejemplo: `"palabras":"corbatas, smoking",` (ponlo antes de `"forma"`). |
 | `forma` | Las esquinas del local en el plano, en metros. **No la escribas a mano**: cópiala de otra tienda o dibújala con el modo editor (sección 7). |
 
 **Reglas de escritura (las que más fallan):**
@@ -105,6 +106,21 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 ### Quitar una tienda
 
 Borra **su línea completa**, desde `{` hasta `},`. Su espacio queda vacío en el mapa.
+
+### Mejorar la búsqueda
+
+La búsqueda entiende tres cosas:
+
+- **El nombre de la tienda**, aunque se escriba sin tildes, con otras mayúsculas o en plural.
+- **Palabras de producto.** Al buscar `zapatos` salen las tiendas de calzado; al buscar `celular`, las de tecnología.
+  Estas palabras están **al final de `tiendas.js`**, en el bloque `window.PALABRAS`, con una lista por categoría.
+  Para agregar una palabra, escríbela entre comillas y sepárala de las demás con una coma. Por ejemplo:
+  `calzado: ["zapatos", "tenis", "guayos"],`
+- **Errores de escritura.** Si alguien escribe `ofcors`, sale **"¿Quisiste decir Offcorss?"** y se muestran sus resultados.
+  Esto funciona solo: usa los nombres de las tiendas y las palabras de producto, así que no hay que configurar nada.
+
+Si quieres que **una sola tienda** salga con ciertas palabras (por ejemplo, Arturo Calle al buscar `corbatas`),
+agrégale el campo `palabras` en su línea (sección 4).
 
 ### Poner otra tienda en el mismo local
 
