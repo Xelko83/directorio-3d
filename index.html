@@ -72,7 +72,7 @@ li.st small{color:var(--ink2);font-size:13px;white-space:nowrap;font-variant-num
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .tag{position:absolute;left:0;top:0;display:none;align-items:center;gap:6px;white-space:nowrap;font-weight:800;font-size:13px;background:var(--card);color:var(--ink);padding:5px 10px 5px 7px;border-radius:999px;box-shadow:0 4px 12px #2b241f24}
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--act)}
-.ml{position:absolute;left:0;top:0;display:none;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0;pointer-events:auto;cursor:pointer}
+.ml{position:absolute;left:0;top:0;display:none;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:0;pointer-events:none;cursor:pointer}
 .ml img,.ml i{width:30px;height:30px;border-radius:9px;background:#fff;box-shadow:0 2px 6px #2b241f30;display:grid;place-items:center}
 .ml img{object-fit:contain;padding:2px}.ml i svg{width:17px;height:17px;stroke:var(--ink)}
 .ml span{font-weight:800;font-size:12.5px;line-height:1.1;color:var(--ink);white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}
@@ -142,7 +142,7 @@ svg{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
  h1{font-size:28px}
  .hint{white-space:normal;width:max-content;max-width:calc(100% - 32px)}
 }
-@media(max-width:600px){.hint{display:none}.rail{gap:8px}.lvls button{height:44px}.lvls i{width:32px;height:32px}.lvls span{display:none}.lvls button{padding:0 7px}.rail{top:10px;right:10px}.mb{width:44px;height:44px}.card{right:12px;bottom:12px;width:calc(100% - 24px);padding:14px}.card p{display:none}.card .ph{height:96px;margin:-14px -14px 10px}.card .wd{font-size:13px;gap:4px 10px}}
+@media(max-width:600px){.main{height:calc(100svh - 96px);min-height:460px}.hint{display:none}.rail{gap:8px}.lvls button{height:44px}.lvls i{width:32px;height:32px}.lvls span{display:none}.lvls button{padding:0 7px}.rail{top:10px;right:10px}.mb{width:44px;height:44px}.card{right:12px;bottom:12px;width:calc(100% - 24px);padding:14px}.card p{display:none}.card .ph{height:96px;margin:-14px -14px 10px}.card .wd{font-size:13px;gap:4px 10px}}
 @media(max-width:420px){.cats{grid-template-columns:1fr}.top h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.press,.hint,.card.show{transition:none;animation:none}}
 </style>
@@ -390,6 +390,8 @@ const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(36,1,.5,900);
 const controls=new THREE.MapControls(camera,renderer.domElement);
 Object.assign(controls,{enableDamping:true,dampingFactor:.12,screenSpacePanning:false,maxPolarAngle:1.05,minDistance:14,maxDistance:300,zoomSpeed:1.1});
+// En celular: un dedo mueve el mapa y dos dedos acercan/alejan y lo mueven, sin girarlo sin querer
+controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
 // Estilos del mapa
 const THEMES={
  calido:{es:'Cálido',en:'Warm',bg:'#fdf6ec',ground:'#ece4d8',siteO:.75,slab:'#fffaf4',side:'#efe3d3',tile:'#fbf3e9',tileL:'#efe3d3',med:'#f3e4d0',medL:'#e2cdb3',mur:'#b9a894',lin:'#ddd0bf',wall:'#ffffff',dim:'#efe6da',edge:'#ffffff',edgeO:.9,
@@ -546,12 +548,13 @@ $('styles').insertAdjacentHTML('beforeend',Object.entries(THEMES).map(([k,t])=>`
 $('styles').onclick=e=>{const b=e.target.closest('button');if(b)setStyle(b.dataset.t)};
 setStyle(Object.keys(THEMES).find(k=>THEMES[k]===TH));
 
-const dir=new THREE.Vector3(0,1.3,1).normalize();
+// Pantalla vertical (celular): el mapa se gira para que el lado largo del centro comercial quede de arriba a abajo
+const DIR_H=new THREE.Vector3(0,1.3,1).normalize(),DIR_V=new THREE.Vector3(1,1.3,0).normalize(),tall=()=>camera.aspect<.9;
 let order=[],flyTo=null;
-const fit=()=>{fit.f=state.floor;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
+const fit=()=>{fit.f=state.floor;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const was=tall();camera.aspect=w/h;camera.updateProjectionMatrix();if(home.f!=null&&was!==tall())home()};
 const home=()=>{const vf=THREE.MathUtils.degToRad(camera.fov)/2,hf=Math.atan(Math.tan(vf)*camera.aspect);
- const d=Math.min(controls.maxDistance,(state.floor?60:74)/Math.sin(Math.min(vf,hf))*(camera.aspect<1.2?1.1:.8));
- controls.target.set(12,state.floor*GAP,0);camera.position.copy(controls.target).addScaledVector(dir,d);flyTo=null;home.f=state.floor};
+ const v=tall(),dir=v?DIR_V:DIR_H,d=Math.min(controls.maxDistance,v?Math.max(44/Math.sin(hf),(state.floor?52:64)/Math.sin(vf)):(state.floor?60:74)/Math.sin(Math.min(vf,hf))*(camera.aspect<1.2?1.1:.8));
+ controls.target.set(v?11:12,state.floor*GAP,0);camera.position.copy(controls.target).addScaledVector(dir,d);flyTo=null;home.f=state.floor};
 window.applyScene=()=>{
  if(home.f!==state.floor)home();
  for(const f of LVS)groups[f].visible=f<=state.floor;
@@ -571,7 +574,9 @@ const zoom=k=>{const o=camera.position.clone().sub(controls.target);const L=THRE
 $('zin').onclick=()=>zoom(.72);$('zout').onclick=()=>zoom(1.38);$('north').onclick=()=>home();
 const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
 const pick=e=>{const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);return ray.intersectObjects(meshes.filter(m=>m.userData.on),false)[0]};
-renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];flyTo=null});
+renderer.domElement.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY]:null;flyTo=null});
+// Letrero bajo el dedo o el mouse (los letreros no bloquean el arrastre del mapa)
+const labAt=e=>{let best=null;for(const el of $('labels').querySelectorAll('.ml')){if(el.style.display==='none'||getComputedStyle(el).display==='none')continue;const r=el.getBoundingClientRect(),p=e.pointerType==='touch'?6:0;if(e.clientX>=r.left-p&&e.clientX<=r.right+p&&e.clientY>=r.top-p&&e.clientY<=r.bottom+p)best=el}return best};
 // Modo editor (index.html?editar): clic en el piso para marcar las esquinas de un local nuevo
 const EDIT=/[?&]editar\b/.test(location.search),pts=[];let edLine=null,edF=0;
 const edDraw=()=>{if(edLine){edLine.parent.remove(edLine);edLine.geometry.dispose()}edLine=null;
@@ -584,10 +589,11 @@ if(EDIT){document.body.classList.add('editing');const p=document.createElement('
  $('edcp').onclick=()=>{$('edtxt').select();try{navigator.clipboard.writeText($('edtxt').value)}catch(e){document.execCommand('copy')}$('edcp').textContent='¡Copiado!';setTimeout(()=>$('edcp').textContent='Copiar',1200)}}
 const floorAt=e=>{const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,camera);
  const v=new THREE.Vector3();return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-state.floor*GAP),v)?[Math.round(v.x*100)/100,Math.round(v.z*100)/100]:null};
-renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||!e.isPrimary||Math.hypot(e.clientX-down[0],e.clientY-down[1])>(e.pointerType==='touch'?12:6))return;down=null;
  if(EDIT){const q=floorAt(e);if(q){if(edF!==state.floor){pts.length=0;edF=state.floor}pts.push(q);edDraw()}return}
+ const lab=labAt(e);if(lab){select(lab.dataset.id);return}
  const h=pick(e);select(h?h.object.userData.s.id:null)});
-renderer.domElement.addEventListener('pointermove',e=>{if(e.buttons)return;renderer.domElement.style.cursor=pick(e)?'pointer':'grab'});
+renderer.domElement.addEventListener('pointermove',e=>{if(e.buttons)return;renderer.domElement.style.cursor=labAt(e)||pick(e)?'pointer':'grab'});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const v=new THREE.Vector3(),cmp=$('north').querySelector('svg');let t0=performance.now();
 function frame(now){
