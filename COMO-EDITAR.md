@@ -49,6 +49,7 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 ```js
 {"nombre":"Koaj",
  "categoria":"ropa",
+ "bono":true,
  "pisoMapa":1,
  "local":"L1-24 / L1-25 / L1-26",
  "pisoReal":"Piso 1",
@@ -67,6 +68,7 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 |---|---|
 | `nombre` | El nombre que se ve en el mapa y en la lista. |
 | `categoria` | Una de estas, **exactamente así** (en minúscula y sin tilde): `ropa`, `calzado`, `comida`, `salud`, `belleza`, `hogar`, `tecnologia`, `regalos`, `servicios`, `entretenimiento`. |
+| `bono` | `true` si la tienda recibe el **Bono Regalo** del centro comercial, `false` si no. Va **sin comillas**. La ficha lo muestra en verde («Recibe el Bono Regalo») o en gris, y el botón **Reciben Bono Regalo** de la izquierda filtra solo las que sí. Si falta, cuenta como `false`. |
 | `pisoMapa` | `1` o `2`: en qué piso del mapa 3D se dibuja. Va **sin comillas**. |
 | `local` | El número de local, como texto. Si son varios: `"L2-48 / L2-49"`. |
 | `pisoReal` | El piso que dice la ficha, por ejemplo `"Piso 2"` o `"Sótano 1"`. Si lo dejas vacío (`""`), se usa el piso del mapa. |
@@ -106,6 +108,12 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 ### Quitar una tienda
 
 Borra **su línea completa**, desde `{` hasta `},`. Su espacio queda vacío en el mapa.
+
+### Cambiar qué tiendas reciben el Bono Regalo
+
+La lista sale de la página **Bono de regalo** de la web del centro comercial (la sección «Marcas en donde pueden redimir el bono»).
+Si cambia, en la línea de cada tienda pon `"bono":true` o `"bono":false`. Las que tienen `true` también salen al buscar
+«bono», «bono de regalo», «tarjeta de regalo» o «gift card».
 
 ### Mejorar la búsqueda
 
