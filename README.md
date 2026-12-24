@@ -56,7 +56,7 @@ Lee **[COMO-EDITAR.md](COMO-EDITAR.md)**: explica cómo cambiar datos, logos y f
 | Parte | ¿De dónde sale? |
 |---|---|
 | Las tiendas, sus logos y fotos | De la página web del centro comercial (diciembre 2026). En el mapa salen 31: 23 locales y 8 burbujas. |
-| El plano del piso 1 | Del **plano real** del centro comercial (2010–2011): muros, locales, escaleras, ascensores, baños y el contorno de las fuentes. |
+| El plano del piso 1 | Del **plano real** del centro comercial (2010–2011): muros, locales, escaleras, ascensor, baños y el contorno de las fuentes. Las dos salidas de emergencia (junto a Alkomprar y frente a los baños) están ocultas a propósito. |
 | Las tiendas del piso 1 | Están en su **local real**, según el número que publica la página web. Son 23 y ocupan todos los locales. Studio F y Studio F Men comparten el L1-20: la división entre las dos es aproximada. |
 | Las burbujas y las fuentes | Las burbujas están ubicadas **a ojo**, según lo que se ve alrededor en las fotos de la página web. Directv no tiene foto: se puso en la plataforma que quedaba libre. Los peces son decoración. |
 | Las tiendas de los otros pisos | Son 28. Sus datos están guardados en `tiendas.js` con `"pisoMapa":2`, pero **no salen** en el mapa ni en la búsqueda hasta tener el plano real del piso 2. |
