@@ -69,7 +69,7 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 | `nombre` | El nombre que se ve en el mapa y en la lista. |
 | `categoria` | Una de estas, **exactamente así** (en minúscula y sin tilde): `ropa`, `calzado`, `comida`, `salud`, `belleza`, `hogar`, `tecnologia`, `regalos`, `servicios`, `entretenimiento`. |
 | `bono` | `true` si la tienda recibe el **Bono Regalo** del centro comercial, `false` si no. Va **sin comillas**. La ficha lo muestra en verde («Recibe el Bono Regalo») o en gris, y el botón **Reciben Bono Regalo** de la izquierda filtra solo las que sí. Si falta, cuenta como `false`. |
-| `pisoMapa` | `1` o `2`: en qué piso del mapa 3D se dibuja. Va **sin comillas**. |
+| `pisoMapa` | `1` para que salga en el mapa. Las que tienen `2` quedan guardadas pero **no se muestran**, hasta tener el plano real del piso 2. Va **sin comillas**. |
 | `local` | El número de local, como texto. Si son varios: `"L2-48 / L2-49"`. |
 | `pisoReal` | El piso que dice la ficha, por ejemplo `"Piso 2"` o `"Sótano 1"`. Si lo dejas vacío (`""`), se usa el piso del mapa. |
 | `logo` | Ruta del logo, por ejemplo `"logos/koaj.png"`. Si lo dejas vacío (`""`), sale un ícono de la categoría. |
@@ -172,7 +172,7 @@ sale solo, sin color y con su número. Si otra tienda llega a ese local, cambia 
 
 1. Abre `index.html`. En la barra de direcciones del navegador, agrega **`?editar`** al final
    (queda algo como `…/Prototipo/index.html?editar`) y presiona Enter.
-2. Escoge el piso a la derecha: **Piso 1** o **Piso 2**.
+2. El mapa abre en el **Piso 1**, que es el único por ahora.
 3. Haz clic en el piso del mapa, en **cada esquina del local y en orden**, como si recorrieras el borde.
    Se va dibujando una línea roja.
    - Puedes mover y acercar el mapa entre un clic y otro: al arrastrar no se marcan puntos.
@@ -283,8 +283,8 @@ más errores pero puede sugerir cosas que no son. Si lo bajas, se vuelve más es
 nombre corto en todos (por ejemplo `mascotas`). Si no estás seguro, mejor usa una de las categorías que ya hay.
 
 **Para agregar un tercer piso o cambiar el plano** no basta con cambiar datos: cada piso viene de un dibujo de AutoCAD
-(`.dwg`) que se convirtió en coordenadas (`const PF=`). El piso 1 sale del plano real del centro comercial. El piso 2 es
-**provisional**: usa un plano de ejemplo (`Mall.dwg`) hasta tener el real. Para cambiarlos conviene pedir ayuda.
+(`.dwg`) que se convirtió en coordenadas (`const PF=`). El piso 1 sale del plano real del centro comercial. El piso 2
+se quitó hasta tener su plano. Para agregarlo conviene pedir ayuda.
 
 ---
 

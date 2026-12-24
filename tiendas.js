@@ -8,7 +8,7 @@
 //  nombre       Nombre que se ve en el mapa y en la lista.
 //  categoria    Una de: ropa, calzado, comida, salud, belleza, hogar,
 //               tecnologia, regalos, servicios, entretenimiento
-//  pisoMapa     1 o 2: en qué piso del mapa 3D se dibuja.
+//  pisoMapa     1: sale en el mapa. 2: queda guardada, sin salir, hasta tener el plano del piso 2.
 //  local        Número de local (texto libre, ej. "L2-48 / L2-49").
 //  pisoReal     Piso real que sale en la ficha (ej. "Piso 2"). Vacío = el del mapa.
 //  logo, foto   Ruta del archivo dentro de la carpeta (ej. "logos/108.png").
