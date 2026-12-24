@@ -69,6 +69,7 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 | `nombre` | El nombre que se ve en el mapa y en la lista. |
 | `categoria` | Una de estas, **exactamente así** (en minúscula y sin tilde): `ropa`, `calzado`, `comida`, `salud`, `belleza`, `hogar`, `tecnologia`, `regalos`, `servicios`, `entretenimiento`. |
 | `bono` | `true` si la tienda recibe el **Bono Regalo** del centro comercial, `false` si no. Va **sin comillas**. La ficha lo muestra en verde («Recibe el Bono Regalo») o en gris, y el botón **Reciben Bono Regalo** de la izquierda filtra solo las que sí. Si falta, cuenta como `false`. |
+| `stand` | `true` si es una **burbuja** o stand en medio del pasillo: se dibuja bajita y la ficha dice «Burbuja». Si es un local normal, no hace falta ponerlo. Va **sin comillas**. |
 | `pisoMapa` | `1` para que salga en el mapa. Las que tienen `2` quedan guardadas pero **no se muestran**, hasta tener el plano real del piso 2. Va **sin comillas**. |
 | `local` | El número de local, como texto. Si son varios: `"L2-48 / L2-49"`. |
 | `pisoReal` | El piso que dice la ficha, por ejemplo `"Piso 2"` o `"Sótano 1"`. Si lo dejas vacío (`""`), se usa el piso del mapa. |

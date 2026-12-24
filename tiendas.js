@@ -17,6 +17,7 @@
 //               Datos de la ficha. Varios teléfonos se separan con " / ".
 //               Vacío "" si no hay; esa fila no se muestra.
 //  bono         true si la tienda recibe el Bono Regalo del centro comercial, false si no.
+//  stand        true si es una burbuja o stand en medio del pasillo (se dibuja bajita).
 //  descripcion  ["texto en español", "text in English"]: ayuda a la búsqueda.
 //  forma        Las esquinas del local en el plano, en metros: [[x, z], ...].
 //               Para dibujar una nueva abre index.html?editar (ver la guía).
@@ -60,7 +61,7 @@ window.TIENDAS = [
   {"nombre":"Oxford","categoria":"ropa","bono":true,"pisoMapa":1,"local":"L1-02","pisoReal":"Piso 1","logo":"logos/w33.png","foto":"fotos/33.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3232092940","instagram":"https://www.instagram.com/oxfordjeans","web":"http://oxfordjeans.com","ficha":"https://unicentrodearmenia.com/tienda/oxford/","descripcion":["ropa","clothing"],"forma":[[-45.38,19.31],[-45.38,23.11],[-32.94,23.11],[-32.94,19.31]]},
   {"nombre":"Presto","categoria":"comida","bono":true,"pisoMapa":2,"local":"L2-31","pisoReal":"Piso 2","logo":"logos/65.png","foto":"fotos/65.jpg","horario":"DOMICILIO APP: Lunes a Sábados: 11:30 a.m. a 9:00 p.m. Domingos y Festivos: 11:30 a.m. a 8:00 p.m.","telefono":"","instagram":"https://www.instagram.com/presto_col","web":"","ficha":"https://unicentrodearmenia.com/tienda/presto/","descripcion":["plazoleta de comidas","food court"],"forma":[[-31.15,-4.47],[-22.45,-4.47],[-22.45,-11.67],[-31.15,-11.67]]},
   {"nombre":"Quest","categoria":"ropa","bono":true,"pisoMapa":1,"local":"L1-21 / L1-22 / L1-23","pisoReal":"Piso 1","logo":"logos/27.png","foto":"fotos/27.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3207701968","instagram":"https://www.instagram.com/questoficial_","web":"https://www.quest.com.co/","ficha":"https://unicentrodearmenia.com/tienda/quest/","descripcion":["ropa","clothing"],"forma":[[34.62,31.11],[42.34,31.11],[42.34,22.45],[44.82,22.45],[44.82,17.23],[34.62,17.23]]},
-  {"nombre":"Samaos","categoria":"comida","bono":false,"pisoMapa":2,"local":"B1-38","pisoReal":"Piso 1","logo":"logos/w4.png","foto":"fotos/4.jpg","horario":"Lunes a Jueves: 10:00 a.m. a 8:00 p.m. Viernes y Sábados: 10:00 a.m. a 9:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3165513507","instagram":"https://www.instagram.com/samaos_bakery","web":"","ficha":"https://unicentrodearmenia.com/tienda/samaos/","descripcion":["comida","food"],"forma":[[38.72,30.44],[38.72,13.44],[30.2,13.44],[30.2,30.44]]},
+  {"nombre":"Samaos","categoria":"comida","bono":false,"pisoMapa":1,"local":"B1-38","pisoReal":"Piso 1","logo":"logos/w4.png","foto":"fotos/4.jpg","horario":"Lunes a Jueves: 10:00 a.m. a 8:00 p.m. Viernes y Sábados: 10:00 a.m. a 9:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3165513507","instagram":"https://www.instagram.com/samaos_bakery","web":"","ficha":"https://unicentrodearmenia.com/tienda/samaos/","descripcion":["café, tortas, pasteles, panadería, burbuja, stand","coffee, cakes, bakery, kiosk, stand"],"forma":[[22.9,23.4],[22.9,27.3],[24.7,27.3],[24.7,23.4]],"stand":true},
   {"nombre":"Totto - Totto Tú","categoria":"ropa","bono":true,"pisoMapa":1,"local":"L1-04 / L1-05 / L1-06","pisoReal":"Piso 1","logo":"logos/13.png","foto":"fotos/13.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3004297404","instagram":"https://www.instagram.com/tottobrand","web":"https://co.totto.com/","ficha":"https://unicentrodearmenia.com/tienda/totto/","descripcion":["ropa, maletines y accesorios","clothing, bags and accessories"],"forma":[[-45.38,15.11],[-32.94,15.11],[-32.94,3.31],[-45.38,3.31]]},
   {"nombre":"Velez","categoria":"calzado","bono":true,"pisoMapa":1,"local":"L1-33 / L1-34 / L1-35","pisoReal":"Piso 1","logo":"logos/32.png","foto":"fotos/32.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3148745674","instagram":"https://www.instagram.com/velezartisan","web":"https://www.velez.com.co/","ficha":"https://unicentrodearmenia.com/tienda/velez/","descripcion":["calzado, bolsos y accesorios","shoes, bags and accessories"],"forma":[[-13.06,34.99],[-13.06,45.06],[-1.26,45.17],[-1.26,34.99]]},
   {"nombre":"Spring Step","categoria":"calzado","bono":false,"pisoMapa":1,"local":"L1-01","pisoReal":"Piso 1","logo":"logos/spring-step.png","foto":"fotos/spring-step.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3124616489","instagram":"https://www.instagram.com/springstep_","web":"http://www.springstep.com/web","ficha":"https://unicentrodearmenia.com/tienda/spring-step/","descripcion":["calzado, bolsos y accesorios","shoes, bags and accessories"],"forma":[[-45.38,23.31],[-45.49,43.54],[-32.83,43.36],[-32.94,23.31]]},
@@ -74,74 +75,11 @@ window.TIENDAS = [
   {"nombre":"Studio F Men","categoria":"ropa","bono":true,"pisoMapa":1,"local":"L1-20","pisoReal":"Piso 1","logo":"logos/studio-f-men.png","foto":"fotos/studio-f-men.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3127247372","instagram":"https://www.instagram.com/studiofcolombia","web":"","ficha":"https://unicentrodearmenia.com/tienda/studio-f-men/","descripcion":["ropa de hombre","men's clothing"],"forma":[[25.26,6.33],[40.64,6.33],[40.62,-2.58],[25.26,-2.58]]},
   {"nombre":"Bata","categoria":"calzado","bono":true,"pisoMapa":1,"local":"L1-32","pisoReal":"Piso 1","logo":"logos/bata.png","foto":"fotos/bata.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3184761579","instagram":"https://www.instagram.com/batacolombia","web":"https://www.bata.com.co/","ficha":"https://unicentrodearmenia.com/tienda/bata/","descripcion":["calzado, bolsos y accesorios","shoes, bags and accessories"],"forma":[[-1.26,45.37],[-1.26,47.54],[2.74,47.54],[2.74,34.99],[-1.06,34.99],[-1.06,45.37]]},
   {"nombre":"Bella Piel","categoria":"belleza","bono":false,"pisoMapa":1,"local":"L1-36 / L1-37","pisoReal":"Piso 1","logo":"logos/bella-piel.png","foto":"fotos/bella-piel.jpg","horario":"Lunes a Jueves: 10:00 a.m. a 8:00 p.m. Viernes y Sábados: 10:00 a.m. a 9:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"","instagram":"","web":"","ficha":"https://unicentrodearmenia.com/tienda/bella-piel/","descripcion":["cuidado personal y estética","personal care and beauty"],"forma":[[-21.49,45.06],[-13.26,45.06],[-13.26,34.99],[-21.38,34.99]]},
+  {"nombre":"McDonald's","categoria":"comida","bono":false,"stand":true,"pisoMapa":1,"local":"L1-39","pisoReal":"Piso 1","logo":"logos/mc-donalds.png","foto":"fotos/mc-donalds.jpg","horario":"Lunes a Jueves: 10:00 a.m. a 8:00 p.m. Viernes y Sábados: 10:00 a.m. a 9:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"","instagram":"https://www.instagram.com/mcdonaldscol","web":"https://www.mcdonalds.com.co/","ficha":"https://unicentrodearmenia.com/tienda/mc-donalds/","descripcion":["helados, conos, postres, burbuja, stand","ice cream, desserts, kiosk, stand"],"forma":[[-20.6,29.1],[-20.6,30.9],[-17.3,30.9],[-17.3,29.1]]},
+  {"nombre":"Tigo","categoria":"tecnologia","bono":false,"stand":true,"pisoMapa":1,"local":"B1-40","pisoReal":"Piso 1","logo":"logos/une-tigo.png","foto":"fotos/une-tigo.jpg","horario":"Lunes a Jueves: 10:00 a.m. a 8:00 p.m. Viernes y Sábados: 10:00 a.m. a 9:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"","instagram":"","web":"","ficha":"https://unicentrodearmenia.com/tienda/une-tigo/","descripcion":["celulares, internet, telefonía, burbuja, stand","phones, internet, kiosk, stand"],"forma":[[15.4,27.6],[15.4,29.4],[18.4,29.4],[18.4,27.6]]},
+  {"nombre":"Directv","categoria":"tecnologia","bono":false,"stand":true,"pisoMapa":1,"local":"B1-41","pisoReal":"Piso 1","logo":"logos/directv.png","foto":"","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m.","telefono":"3172923407","instagram":"","web":"","ficha":"https://unicentrodearmenia.com/tienda/directv/","descripcion":["televisión, internet, burbuja, stand","television, internet, kiosk, stand"],"forma":[[-6.2,27.6],[-6.2,29.4],[-3.2,29.4],[-3.2,27.6]]},
+  {"nombre":"Goyurt","categoria":"comida","bono":false,"stand":true,"pisoMapa":1,"local":"B1-42","pisoReal":"Piso 1","logo":"logos/goyurt.png","foto":"fotos/goyurt.jpg","horario":"Lunes a Sábados: 10:00 a.m. a 8:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"","instagram":"https://www.instagram.com/goyurtcolombia","web":"https://www.goyurt.com.co/","ficha":"https://unicentrodearmenia.com/tienda/goyurt/","descripcion":["helados, yogurt, burbuja, stand","frozen yogurt, ice cream, kiosk, stand"],"forma":[[0.7,29],[0.7,30.7],[4.2,30.7],[4.2,29]]},
+  {"nombre":"Cámara de Comercio","categoria":"servicios","bono":false,"stand":true,"pisoMapa":1,"local":"L1-46","pisoReal":"Piso 1","logo":"logos/camara-de-comercio.png","foto":"fotos/camara-de-comercio.jpg","horario":"Lunes a Jueves: 10:00 a.m. a 8:00 p.m. Viernes y Sábados: 10:00 a.m. a 9:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3183499804","instagram":"https://www.instagram.com/camaraarmenia","web":"","ficha":"https://unicentrodearmenia.com/tienda/camara-de-comercio/","descripcion":["trámites, matrícula mercantil, burbuja, stand","business registration, kiosk, stand"],"forma":[[22.9,27.9],[22.9,30.7],[24.7,30.7],[24.7,27.9]]},
+  {"nombre":"Cars Kids","categoria":"entretenimiento","bono":false,"stand":true,"pisoMapa":1,"local":"L1-50","pisoReal":"Piso 1","logo":"logos/cars-kids.png","foto":"fotos/cars-kids.jpg","horario":"Lunes a Jueves: 10:00 a.m. a 8:00 p.m. Viernes y Sábados: 10:00 a.m. a 9:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3186935755","instagram":"https://www.instagram.com/carsk.ids","web":"","ficha":"https://unicentrodearmenia.com/tienda/cars-kids/","descripcion":["carros para niños, juegos, burbuja, stand","kids cars, games, kiosk, stand"],"forma":[[-27,-4.9],[-27,-2.3],[-25.4,-2.3],[-25.4,-4.9]]},
+  {"nombre":"Juegomás","categoria":"entretenimiento","bono":false,"stand":true,"pisoMapa":1,"local":"B1-51","pisoReal":"Piso 1","logo":"logos/juegomas.png","foto":"fotos/juegomas.jpg","horario":"Lunes a Jueves: 10:00 a.m. a 8:00 p.m. Viernes y Sábados: 10:00 a.m. a 9:00 p.m. Domingos y Festivos: 11:00 a.m. a 7:00 p.m.","telefono":"3186935755","instagram":"https://www.instagram.com/juegomaskids","web":"","ficha":"https://unicentrodearmenia.com/tienda/juegomas/","descripcion":["dulces, juegos, niños, burbuja, stand","candy, games, kids, kiosk, stand"],"forma":[[-30,-4.1],[-30,-2.5],[-28.4,-2.5],[-28.4,-4.1]]},
 ];
-
-// ============================================================
-//  PALABRAS DE BÚSQUEDA POR CATEGORÍA
-//  Si alguien busca una de estas palabras, salen las tiendas de esa categoría.
-//  Ej.: buscar "zapatos" muestra todas las tiendas de "calzado".
-//  Agrega o quita palabras entre comillas, separadas por comas.
-//  No importan mayúsculas, tildes ni plurales ("zapato" y "zapatos" valen igual).
-//  Para palabras de una sola tienda, usa su campo "descripcion" o agrégale
-//  un campo "palabras":"jeans, camisas" en su línea.
-// ============================================================
-window.PALABRAS = {
-  ropa: [
-    "ropa", "ropita", "moda", "camisa", "camiseta", "camisilla", "blusa", "pantalón", "jean", "bluyín", "vestido", "falda",
-    "chaqueta", "chaleco", "buzo", "saco", "suéter", "sudadera", "pantaloneta", "bermuda", "overol", "enterizo",
-    "ropa interior", "lencería", "calzoncillos", "calzones", "bóxer", "sostén", "brasier", "faja", "medias", "pijama",
-    "vestido de baño", "traje", "vestido elegante", "ropa deportiva", "uniforme", "bufanda", "ruana", "pañoleta", "gorra", "sombrero",
-    "ropa de bebé", "ropa infantil", "ropa para niños", "dama", "caballero", "hombre", "mujer", "señora", "señor",
-    "clothing", "shirt", "pants", "dress"
-  ],
-  calzado: [
-    "zapatos", "calzado", "tenis", "botas", "botines", "sandalias", "chanclas", "cotizas", "alpargatas", "tacones", "zapatillas",
-    "mocasines", "pantuflas", "babuchas", "zapatos cómodos", "zapatos ortopédicos", "plantillas", "guayos",
-    "bolsos", "bolso de mano", "cartera", "maleta", "maletín", "morral", "mochila", "canguro", "riñonera", "billetera", "monedero",
-    "correa", "cinturón", "shoes", "sneakers", "bag"
-  ],
-  comida: [
-    "comida", "comer", "hambre", "restaurante", "almuerzo", "almorzar", "desayuno", "desayunar", "comida rápida", "corrientazo",
-    "hamburguesa", "perro caliente", "pizza", "pollo", "pollo asado", "sopa", "empanadas", "arepa", "buñuelos", "pandebono",
-    "almojábana", "onces", "café", "tinto", "aromática", "chocolate", "postre", "helado", "dulces", "galletas", "donas",
-    "panadería", "pan", "pasteles", "torta", "ponqué", "jugo", "gaseosa", "agua", "bebidas", "snack", "mecato",
-    "mercado", "mercar", "supermercado", "víveres", "frutas", "verduras", "food", "coffee"
-  ],
-  salud: [
-    "droguería", "farmacia", "medicamentos", "medicinas", "remedios", "pastillas", "fórmula médica", "vitaminas", "suplementos",
-    "naturista", "productos naturales", "plantas medicinales", "tensiómetro", "presión", "glucómetro", "azúcar", "termómetro",
-    "curitas", "alcohol", "pañales", "pañales para adulto", "óptica", "gafas", "anteojos", "lentes", "gafas para leer",
-    "monturas", "examen de la vista", "salud", "pharmacy"
-  ],
-  belleza: [
-    "belleza", "maquillaje", "perfume", "perfumería", "fragancia", "colonia", "loción", "desodorante", "cremas",
-    "crema para la cara", "protector solar", "bloqueador", "cosméticos", "esmalte", "uñas", "manicure", "pedicure",
-    "peluquería", "barbería", "corte de pelo", "cabello", "champú", "tinte", "tintura para el pelo", "spa", "piel", "makeup"
-  ],
-  hogar: [
-    "hogar", "casa", "colchón", "cama", "almohada", "sábanas", "cobijas", "colcha", "toallas", "cortinas", "muebles",
-    "cocina", "ollas", "vajilla", "platos", "decoración", "mascotas", "perro", "gato", "comida para perro", "concentrado",
-    "veterinaria", "home"
-  ],
-  tecnologia: [
-    "celular", "teléfono", "teléfono celular", "smartphone", "chip", "sim", "recarga", "minutos", "plan de celular",
-    "arreglar celular", "pantalla", "cargador", "cable", "batería", "audífonos", "computador", "portátil", "impresora",
-    "tablet", "videojuegos", "consola", "televisor", "radio", "nevera", "lavadora", "estufa", "licuadora", "plancha",
-    "ventilador", "electrodomésticos", "apple", "iphone", "reparación", "tecnología", "phone"
-  ],
-  regalos: [
-    "joyas", "joyería", "oro", "anillo", "argollas", "argolla de matrimonio", "cadena", "collar", "aretes", "pulsera",
-    "reloj", "pila de reloj", "arreglar reloj", "regalo", "regalo para la mamá", "detalles", "cumpleaños", "bisutería",
-    "accesorios", "gift", "watch"
-  ],
-  servicios: [
-    "banco", "cajero", "cajero automático", "plata", "sacar plata", "saco plata", "sacar dinero", "saco dinero", "dinero", "retirar", "consignar", "consignación",
-    "pagar recibos", "pagar servicios", "pensión", "cobrar pensión", "giros", "enviar dinero", "recibir dinero", "tarjeta",
-    "cuenta", "crédito", "préstamo", "pagos", "viajes", "viajar", "pasajes", "tiquetes", "aerolínea", "avión", "vuelos",
-    "agencia de viajes", "seguros", "trámites", "atm", "bank"
-  ],
-  entretenimiento: [
-    "juegos", "jugar", "casino", "maquinitas", "tragamonedas", "bingo", "diversión", "cine", "película", "parque",
-    "juguetes", "niños", "entretenimiento", "games"
-  ]
-};
