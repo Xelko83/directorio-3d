@@ -55,10 +55,12 @@ Lee **[COMO-EDITAR.md](COMO-EDITAR.md)**: explica cómo cambiar datos, logos y f
 
 | Parte | ¿De dónde sale? |
 |---|---|
-| Las tiendas, sus logos y fotos | De la página web del centro comercial (diciembre 2026). Son 41 tiendas. |
-| El plano de los pisos | De un plano de **ejemplo** (`Mall.dwg`). **No es el plano del centro comercial.** |
-| Dónde está cada tienda | Se ubicó en el plano según su tipo de negocio. No es su local real. |
-| Bancas, matas y postes | Son de decoración. |
+| Las tiendas, sus logos y fotos | De la página web del centro comercial (diciembre 2026). Son 52 tiendas. |
+| El plano del piso 1 | Del **plano real** del centro comercial (2010–2011): muros, locales, escaleras, ascensores, baños y jardineras. |
+| Las tiendas del piso 1 | Están en su **local real**, según el número que publica la página web. Son 23 y ocupan todos los locales. Studio F y Studio F Men comparten el L1-20: la división entre las dos es aproximada. |
+| El plano del piso 2 | **Provisional**: es un plano de ejemplo (`Mall.dwg`) hasta tener el real. |
+| Las tiendas del piso 2 | Son las otras 29 (pisos 2 y 3, sótano y una isla del piso 1). Su lugar en el mapa es de ejemplo; el piso y el local de la ficha sí son los reales. |
+| Bancas, matas y postes del piso 2 | Son de decoración. |
 
 La ficha de cada tienda muestra los datos que la tienda publica en la página web (horario, teléfono, Instagram). No muestra correos ni nombres de encargados.
 
@@ -66,7 +68,7 @@ La ficha de cada tienda muestra los datos que la tienda publica en la página we
 
 ## Antes de publicarlo para todo el público
 
-1. **Cambiar el plano** por el plano real del centro comercial.
+1. **Cambiar el plano del piso 2** por el real, y confirmar que el plano del piso 1 sigue vigente.
 2. **Pedir permiso a las tiendas** para mostrar sus logos.
 
 Si es solo para mostrarlo en una reunión o usarlo dentro del centro comercial, no hace falta.

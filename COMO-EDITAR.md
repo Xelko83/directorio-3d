@@ -61,7 +61,7 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
  "web":"https://www.koaj.co/",
  "ficha":"https://unicentrodearmenia.com/tienda/koaj/",
  "descripcion":["ropa","clothing"],
- "forma":[[30.22,13.14],[38.72,13.14],[38.72,-4.26],[30.22,-4.26]]},
+ "forma":[[42.54,31.16],[42.54,31.31],[34.62,31.31],[34.62,34.99],[22.94,34.99],[22.94,47.54],[45.19,47.54],[45.19,47.06],[46.67,47.06],[46.67,41.56],[47.17,41.56],[47.17,31.01],[46.77,31.01],[46.77,31.16]]},
 ```
 
 | Campo | Qué poner |
@@ -160,8 +160,11 @@ Es lo más común cuando una tienda cierra y llega otra:
 3. Dibuja su forma con el modo editor (sección 7). En la línea nueva, cambia `"pisoMapa":…,"forma":[…]` por lo que copiaste.
 4. Guarda y recarga.
 
-> Ojo: el mapa es un **plano de ejemplo**. Si pones una tienda encima de otra, se verán montadas.
-> Dibuja la forma en un espacio libre del piso.
+> Ojo: si pones una tienda encima de otra, se verán montadas.
+
+**Locales libres del piso 1.** El piso 1 es el plano real y hoy todos sus locales tienen tienda. Si quitas una, su local
+sale solo, sin color y con su número. Si otra tienda llega a ese local, cambia los datos en la misma línea y deja igual
+`"pisoMapa"` y `"forma"`.
 
 ---
 
@@ -279,8 +282,9 @@ más errores pero puede sugerir cosas que no son. Si lo bajas, se vuelve más es
 **Para agregar una categoría nueva** hay que cambiar los tres primeros sitios de la tabla, usando el mismo
 nombre corto en todos (por ejemplo `mascotas`). Si no estás seguro, mejor usa una de las categorías que ya hay.
 
-**Para agregar un tercer piso o cambiar el plano** no basta con cambiar datos: el plano viene de un dibujo
-(`Mall.dwg`) que se convirtió en coordenadas. Para eso sí conviene pedir ayuda.
+**Para agregar un tercer piso o cambiar el plano** no basta con cambiar datos: cada piso viene de un dibujo de AutoCAD
+(`.dwg`) que se convirtió en coordenadas (`const PF=`). El piso 1 sale del plano real del centro comercial. El piso 2 es
+**provisional**: usa un plano de ejemplo (`Mall.dwg`) hasta tener el real. Para cambiarlos conviene pedir ayuda.
 
 ---
 
