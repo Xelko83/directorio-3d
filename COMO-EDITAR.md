@@ -67,7 +67,7 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 | Campo | Qué poner |
 |---|---|
 | `nombre` | El nombre que se ve en el mapa y en la lista. |
-| `categoria` | Una de estas, **exactamente así** (en minúscula y sin tilde): `ropa`, `calzado`, `comida`, `salud`, `belleza`, `hogar`, `tecnologia`, `regalos`, `servicios`, `entretenimiento`. |
+| `categoria` | Una de estas, **exactamente así** (en minúscula y sin tilde): `ropa`, `calzado`, `comida`, `salud`, `belleza`, `hogar`, `tecnologia`, `regalos`, `servicios`, `entretenimiento`. Si no sabes qué vende, déjala vacía (`""`): sale en el mapa sin categoría. |
 | `bono` | `true` si la tienda recibe el **Bono Regalo** del centro comercial, `false` si no. Va **sin comillas**. La ficha lo muestra en verde («Recibe el Bono Regalo») o en gris, y el botón **Reciben Bono Regalo** de la izquierda filtra solo las que sí. Si falta, cuenta como `false`. |
 | `stand` | `true` si es una **burbuja** o stand en medio del pasillo: se dibuja bajita y la ficha dice «Burbuja». Si es un local normal, no hace falta ponerlo. Va **sin comillas**. |
 | `pantalla` | `true` si es solo una **pantalla** publicitaria y no un puesto: se dibuja como un panel alto y delgado y la ficha dice «Pantalla». Va **sin comillas**. |
@@ -79,6 +79,7 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 | `horario`, `telefono`, `instagram`, `web` | Texto. Separa varios teléfonos con `" / "`. Si dejas uno vacío (`""`), esa fila no aparece en la ficha. |
 | `ficha` | Enlace a la página de la tienda en la web del centro comercial. Déjalo vacío (`""`) si no tiene. |
 | `descripcion` | `["en español","in English"]`. Sirve para la búsqueda: si alguien escribe "zapatos" y la descripción lo dice, la tienda aparece. |
+| `entradas` (opcional) | Puertas que se señalan en el mapa. Cada una lleva su punto (`x`, `z`), a qué zona llega (`lleva`) y una referencia (`junto`), en español e inglés. Mira la línea de Exito como ejemplo. |
 | `palabras` (opcional) | Palabras extra para que la búsqueda encuentre esta tienda, separadas por comas. Por ejemplo: `"palabras":"corbatas, smoking",` (ponlo antes de `"forma"`). |
 | `forma` | Las esquinas del local en el plano, en metros. **No la escribas a mano**: cópiala de otra tienda o dibújala con el modo editor (sección 7). |
 

@@ -85,6 +85,9 @@ li.st small{color:var(--ink2);font-size:13px;white-space:nowrap;font-variant-num
 .unit{position:absolute;left:0;top:0;display:none;font-weight:700;font-size:11px;color:#6f6458;white-space:nowrap;pointer-events:none}
 body[data-map=dark] .unit{color:#c3ccdc}
 .zone{position:absolute;left:0;top:0;display:none;font-weight:900;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9a8b7c;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #fff,0 0 6px #fff}
+.door{position:absolute;left:0;top:0;display:none;flex-direction:column;align-items:center;background:#fff;color:#2b241f;border:2px solid #ffd400;border-radius:12px;padding:4px 10px 5px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 12px #2b241f2e;line-height:1.15}
+.door small{font-size:10px;font-weight:700;color:#6f6458}.door b{font-size:13px;font-weight:900}
+@media(max-width:600px){.door{padding:3px 7px 4px}.door small{font-size:9px}.door b{font-size:11px}}
 .styles{position:absolute;left:16px;top:16px;z-index:2;display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 8px 24px #2b241f1f}
 .styles span{font-weight:800;font-size:13px;margin-right:4px;min-width:84px;white-space:nowrap}
 .styles button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,var(--a) 0 55%,var(--b) 55%);box-shadow:0 0 0 1px var(--line)}
@@ -211,13 +214,13 @@ const I={ // íconos de línea, 24x24
  entretenimiento:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4Z"/><path d="M14 7v10" stroke-dasharray="2 2.5"/>'
 };
 const ico=s=>s.logo?`<img src="${esc(s.logo)}" alt="" data-s="${s.id}">`:svg(s.cat);
-const svg=k=>`<svg viewBox="0 0 24 24">${I[k]}</svg>`;
+const svg=k=>`<svg viewBox="0 0 24 24">${I[k]||'<path d="M4 10V20H20V10M3 10 5 4H19L21 10ZM9 20V14H15V20"/>'}</svg>`;
 const CATS={ropa:['Ropa','Clothing'],calzado:['Calzado y bolsos','Shoes & bags'],comida:['Comida','Food'],salud:['Salud','Health'],belleza:['Belleza','Beauty'],hogar:['Hogar y mascotas','Home & pets'],tecnologia:['Tecnología','Tech'],regalos:['Joyas y regalos','Jewelry & gifts'],servicios:['Servicios','Services'],entretenimiento:['Diversión','Fun']};
 const LV=[{k:'1',es:'Piso 1',en:'Floor 1',ses:'Piso 1',sen:'Floor 1'},{k:'2',es:'Piso 2',en:'Floor 2',ses:'Piso 2',sen:'Floor 2'}];
 const LVS=[0]; // pisos que se muestran. Las tiendas con "pisoMapa":2 quedan guardadas en tiendas.js, sin salir, hasta tener el plano real del piso 2 (entonces: [0,1])
 const T={
- es:{brand:'Directorio',q:'¿Qué buscas hoy?',floors:'Niveles',all:n=>`${n} tiendas`,of:(h,n)=>`<b>${h}</b> de ${n} tiendas`,res:'Tiendas en este nivel',found:n=>n===1?'1 resultado':`${n} resultados`,clear:'Quitar filtro',none:'Nada de eso en este nivel.',nounit:x=>`No hay ninguna tienda en el local «${x}». Revisa el número; también puedes escribirlo como 101, L1-01 o «01 piso 1».`,nothing:x=>`No encontramos «${x}». Prueba con otra palabra, como «zapatos», «pijamas» o «banco», o toca una de las categorías de arriba.`,dym:x=>`¿Quisiste decir ${x}? Te mostramos esos resultados.`,also:l=>`También en ${l}.`,search:'Buscar tienda, producto o local',hint:'Toca un tipo de producto y el centro comercial te responde',you:'Estás aquí',sample:['Plano real'],zone:{entry:'Entrada principal',info:'Información',stairs:'↑ Piso 2 · ↓ Sótano 1',ramp:'Rampa'},local:'Local',stand:'Burbuja',pan:'Pantalla',go:'Ir a ese nivel',close:'Cerrar',bono:'Reciben Bono Regalo',bonoSi:'Recibe el Bono Regalo del centro comercial',bonoNo:'No recibe el Bono Regalo',fail:'No se pudo cargar el mapa 3D. Revisa que la carpeta libs esté junto a este archivo.',nogl:'Este navegador tiene el 3D desactivado. Abre el archivo con Chrome o Edge y activa la aceleración por hardware en la configuración.'},
- en:{brand:'Directory',q:'What are you looking for?',floors:'Levels',all:n=>`${n} stores`,of:(h,n)=>`<b>${h}</b> of ${n} stores`,res:'Stores on this level',found:n=>n===1?'1 result':`${n} results`,clear:'Clear filter',none:'Nothing like that on this level.',nounit:x=>`No store in unit “${x}”. Check the number; you can also type it as 101, L1-01 or “01 floor 1”.`,nothing:x=>`We couldn't find “${x}”. Try another word, like “shoes”, “pajamas” or “bank”, or tap one of the categories above.`,dym:x=>`Did you mean ${x}? Showing those results.`,also:l=>`Also on ${l}.`,search:'Search a store, product or unit',hint:'Tap a product type and the mall answers',you:'You are here',sample:['Real floor plan'],zone:{entry:'Main entrance',info:'Information',stairs:'↑ Floor 2 · ↓ Basement 1',ramp:'Ramp'},local:'Unit',stand:'Kiosk',pan:'Screen',go:'Go to that level',close:'Close',bono:'Take the Gift Voucher',bonoSi:'Takes the mall Gift Voucher',bonoNo:'Does not take the Gift Voucher',fail:'The 3D map could not load. Make sure the libs folder is next to this file.',nogl:'3D is turned off in this browser. Open the file in Chrome or Edge and turn on hardware acceleration in settings.'}
+ es:{brand:'Directorio',q:'¿Qué buscas hoy?',floors:'Niveles',all:n=>`${n} tiendas`,of:(h,n)=>`<b>${h}</b> de ${n} tiendas`,res:'Tiendas en este nivel',found:n=>n===1?'1 resultado':`${n} resultados`,clear:'Quitar filtro',none:'Nada de eso en este nivel.',nounit:x=>`No hay ninguna tienda en el local «${x}». Revisa el número; también puedes escribirlo como 101, L1-01 o «01 piso 1».`,nothing:x=>`No encontramos «${x}». Prueba con otra palabra, como «zapatos», «pijamas» o «banco», o toca una de las categorías de arriba.`,dym:x=>`¿Quisiste decir ${x}? Te mostramos esos resultados.`,also:l=>`También en ${l}.`,search:'Buscar tienda, producto o local',hint:'Toca un tipo de producto y el centro comercial te responde',you:'Estás aquí',sample:['Plano real'],zone:{entry:'Entrada principal',info:'Información',stairs:'↑ Piso 2 · ↓ Sótano 1'},local:'Local',stand:'Burbuja',pan:'Pantalla',door:'Entrada',go:'Ir a ese nivel',close:'Cerrar',bono:'Reciben Bono Regalo',bonoSi:'Recibe el Bono Regalo del centro comercial',bonoNo:'No recibe el Bono Regalo',fail:'No se pudo cargar el mapa 3D. Revisa que la carpeta libs esté junto a este archivo.',nogl:'Este navegador tiene el 3D desactivado. Abre el archivo con Chrome o Edge y activa la aceleración por hardware en la configuración.'},
+ en:{brand:'Directory',q:'What are you looking for?',floors:'Levels',all:n=>`${n} stores`,of:(h,n)=>`<b>${h}</b> of ${n} stores`,res:'Stores on this level',found:n=>n===1?'1 result':`${n} results`,clear:'Clear filter',none:'Nothing like that on this level.',nounit:x=>`No store in unit “${x}”. Check the number; you can also type it as 101, L1-01 or “01 floor 1”.`,nothing:x=>`We couldn't find “${x}”. Try another word, like “shoes”, “pajamas” or “bank”, or tap one of the categories above.`,dym:x=>`Did you mean ${x}? Showing those results.`,also:l=>`Also on ${l}.`,search:'Search a store, product or unit',hint:'Tap a product type and the mall answers',you:'You are here',sample:['Real floor plan'],zone:{entry:'Main entrance',info:'Information',stairs:'↑ Floor 2 · ↓ Basement 1'},local:'Unit',stand:'Kiosk',pan:'Screen',door:'Entrance',go:'Go to that level',close:'Close',bono:'Take the Gift Voucher',bonoSi:'Takes the mall Gift Voucher',bonoNo:'Does not take the Gift Voucher',fail:'The 3D map could not load. Make sure the libs folder is next to this file.',nogl:'3D is turned off in this browser. Open the file in Chrome or Edge and turn on hardware acceleration in settings.'}
 };
 const H=2.2,GAP=6,SLAB=.6;
 // Piso 1: plano real del centro comercial. "units" son sus locales; los que no tienen tienda en tiendas.js salen en gris.
@@ -234,11 +237,11 @@ const okForma=f=>{if(!Array.isArray(f)||f.length<3||!f.every(p=>Array.isArray(p)
 const STORES=(Array.isArray(window.TIENDAS)?window.TIENDAS:[]).filter((t,i)=>{
  const why=!t||typeof t!=='object'?'no es una tienda':!txt(t.nombre)?'falta "nombre"':!LV[+t.pisoMapa-1]?'"pisoMapa" debe ser 1 o 2':!okForma(t.forma)?'"forma" necesita 3 esquinas o más, con números':'';
  if(why)SKIP.push((t&&txt(t.nombre)||'Tienda n.º '+(i+1))+': '+why);return !why&&LVS.includes(+t.pisoMapa-1)}).map((t,i)=>{
- const d=Array.isArray(t.descripcion)?t.descripcion.map(txt):[txt(t.descripcion),txt(t.descripcion)],cat=CATS[t.categoria]?t.categoria:'servicios';
+ const d=Array.isArray(t.descripcion)?t.descripcion.map(txt):[txt(t.descripcion),txt(t.descripcion)],cat=CATS[t.categoria]?t.categoria:txt(t.categoria)?'servicios':'';
  const local=txt(t.local),u=local.split('/').map(x=>x.trim()).filter(Boolean),W={l:local,p:txt(t.pisoReal),h:txt(t.horario),t:txt(t.telefono),ig:txt(t.instagram),w:txt(t.web),u:txt(t.ficha),f:txt(t.foto)};
  const has=W.h||W.t||W.ig||W.w||W.u||W.f;
  return {id:'s'+i,name:txt(t.nombre),cat,desc:{es:d[0]||'',en:d[1]||d[0]||''},floor:+t.pisoMapa-1,local,short:u.length?u[0]+(u.length>1?' +'+(u.length-1):''):'',
-  logo:txt(t.logo)||null,stand:t.stand===true,pan:t.pantalla===true,poly:t.forma.map(p=>[+p[0],+p[1]]),bono:t.bono===true||/^(si|sí|true|1)$/i.test(txt(t.bono)),palabras:(Array.isArray(t.palabras)?t.palabras.join(','):txt(t.palabras)),
+  logo:txt(t.logo)||null,stand:t.stand===true,pan:t.pantalla===true,doors:(Array.isArray(t.entradas)?t.entradas:[]).filter(e=>e&&isFinite(e.x)&&isFinite(e.z)&&Array.isArray(e.lleva)),poly:t.forma.map(p=>[+p[0],+p[1]]),bono:t.bono===true||/^(si|sí|true|1)$/i.test(txt(t.bono)),palabras:(Array.isArray(t.palabras)?t.palabras.join(','):txt(t.palabras)),
   web:has?W:null}});
 if(SKIP.length){console.warn('tiendas.js: no se muestran',SKIP);
  if(location.protocol==='file:'||/[?&]editar\b/.test(location.search))document.addEventListener('DOMContentLoaded',()=>document.body.insertAdjacentHTML('afterbegin','<div onclick="this.remove()" style="position:fixed;inset:12px 12px auto;z-index:99;background:#7a4b00;color:#fff;padding:12px 16px;border-radius:12px;font:600 14px/1.4 system-ui;cursor:pointer"><b>Estas tiendas de tiendas.js no se muestran:</b><br>'+SKIP.map(x=>x.replace(/[&<>]/g,'')).join('<br>')+'<br><small>(Este aviso solo lo ves tú, en tu computador. Toca para cerrarlo.)</small></div>'))}
@@ -249,7 +252,7 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=t=>String(t??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const L=()=>T[state.lang];
-const cn=c=>CATS[c][state.lang==='es'?0:1];
+const cn=c=>!CATS[c]?'':CATS[c][state.lang==='es'?0:1];
 const filtering=()=>state.cats.size>0||state.bono||state.q.length>0;
 // ---- Búsqueda: palabras de producto (tiendas.js → PALABRAS), frases, plurales y "¿Quisiste decir…?" ----
 const PAL={};{const P=window.PALABRAS&&typeof window.PALABRAS==='object'?window.PALABRAS:{};
@@ -268,7 +271,7 @@ for(const s of STORES){const pal=[...(PAL[s.cat]||[]),...String(s.palabras||'').
  const one=pal.filter(p=>toks(p).length===1),many=pal.filter(p=>toks(p).length>1);
  // frases de varias palabras ("sacar plata") cuentan solo completas; así "comida para perro" no saca la comida en Hogar
  s.phrases=many.map(p=>keyw(p).join(' '));
- s.words=new Set([s.name,s.desc.es,s.desc.en,...CATS[s.cat],...one,s.local].flatMap(toks).map(stem));
+ s.words=new Set([s.name,s.desc.es,s.desc.en,...(CATS[s.cat]||[]),...one,s.local].flatMap(toks).map(stem));
  s.hay=norm(s.name+' '+s.local);s.nm=norm(s.name)}
 // ---- Números de local: "L1-01", "1-01", "101", "l101", "02 piso 1", "local 2 del segundo piso", "sótano 07"… ----
 // Cada código se guarda como {tipo, piso, número}: L = local, B = isla o módulo, S = sótano.
@@ -369,12 +372,13 @@ function update(){
  $('hint').classList.toggle('off',filtering()||!!state.sel);
  const s=STORES.find(x=>x.id===state.sel);
  $('card').classList.toggle('show',!!s);
- if(s){$('cic').innerHTML=ico(s);$('cic').classList.toggle('lg',!!s.logo);$('cn').textContent=s.name;$('cl').textContent=`${s.web&&s.web.p&&s.web.p!=='Por confirmar'?s.web.p:lvn(s.floor)} · ${[s.pan?t.pan:s.stand?t.stand:t.local,s.local].filter(Boolean).join(' ')} · ${cn(s.cat)}`;const w=s.web,es=state.lang==='es',p=s.desc[state.lang];
+ if(s){$('cic').innerHTML=ico(s);$('cic').classList.toggle('lg',!!s.logo);$('cn').textContent=s.name;$('cl').textContent=`${s.web&&s.web.p&&s.web.p!=='Por confirmar'?s.web.p:lvn(s.floor)} · ${[s.pan?t.pan:s.stand?t.stand:t.local,s.local].filter(Boolean).join(' ')}${s.cat?' · '+cn(s.cat):''}`;const w=s.web,es=state.lang==='es',p=s.desc[state.lang];
   $('cp').textContent=w||!p?'':p.charAt(0).toUpperCase()+p.slice(1)+(/[.!?]$/.test(p)?'':'.');$('cp').hidden=!!w||!p;
   $('cbn').className='bn '+(s.bono?'si':'no');$('cbn').innerHTML=(s.bono?'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 0 0 0 4M12 8s1.5-4 4-4a2 2 0 0 1 0 4"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>')+esc(s.bono?t.bonoSi:t.bonoNo);
   $('cph').classList.toggle('on',!!(w&&w.f));$('cph').style.backgroundImage=w&&w.f?`url("${encodeURI(w.f).replace(/["()]/g,c=>'%'+c.charCodeAt(0).toString(16))}")`:'';
   const url=u=>/^(https?:|tel:)/i.test(u)?u:/^[\w-]+(\.[\w-]+)+(\/|$)/.test(u)?'https://'+u:'',
    a=(u,t)=>(u=url(u))?`<a href="${esc(u)}"${u.startsWith('tel:')?'':' target="_blank" rel="noopener"'}>${esc(t)}</a>`:esc(t),R=[];
+  for(const e of s.doors){const i=es?0:1;R.push([t.door,`<b>${esc(e.lleva[i]||e.lleva[0])}</b>${e.junto?'<br>'+esc(e.junto[i]||e.junto[0]):''}`])}
   if(w){if(w.h)R.push([es?'Horario':'Hours',esc(w.h)]);
    if(w.t)R.push([es?'Teléfono':'Phone',w.t.split(' / ').map(n=>a('tel:'+n.replace(/[^\d+]/g,''),n)).join('<br>')]);
    if(w.ig){const ig=w.ig.replace(/\/+$/,'').replace(/\?.*$/,'').split('/').pop().replace(/^@/,'');R.push(['Instagram',a(/^https?:/i.test(w.ig)?w.ig:'https://www.instagram.com/'+ig+'/','@'+ig)])}
@@ -468,17 +472,21 @@ const pins=PINS.map(([x,z])=>{const g=new THREE.Group();
  const ring=new THREE.Mesh(new THREE.RingGeometry(1.2,1.6,32),new THREE.MeshBasicMaterial({color:0x2b241f,transparent:true,opacity:.35}));ring.rotation.x=-Math.PI/2;ring.position.y=.06;
  g.add(head,cone,ring);g.position.set(x,0,z);groups[0].add(g);
  const you=document.createElement('div');you.className='tag you';$('labels').appendChild(you);return {g,head,ring,you}});
-const ZONES=[[0,-27.1,46.5,'entry'],[0,-27.1,16.2,'info'],[0,-27.1,5.6,'stairs'],[0,-11.5,-6.6,'ramp']].map(([f,x,z,k])=>{const el=document.createElement('div');el.className='zone';$('labels').appendChild(el);return {f,x,z,k,el}});
+const ZONES=[[0,-27.1,46.5,'entry'],[0,-27.1,16.2,'info'],[0,-27.1,5.6,'stairs']].map(([f,x,z,k])=>{const el=document.createElement('div');el.className='zone';$('labels').appendChild(el);return {f,x,z,k,el}});
 // Locales: el polígono real de cada local, extruido
+const DOORS=[],matM=mat('#ffd400',{roughness:.8}),doorM=new THREE.MeshStandardMaterial({color:0x24323c,emissive:0xffe9a8,emissiveIntensity:.22,roughness:.25});
 const panM=new THREE.MeshStandardMaterial({color:0x14283a,emissive:0x2f8fd0,emissiveIntensity:.45,roughness:.3});
 for(const s of STORES){
- const P=s.poly,h=s.pan?2.3:s.stand?1.15:H,base=new THREE.Color(TH.cat[s.cat]||'#e4d0b9');
+ const P=s.poly,h=s.pan?2.3:s.stand?1.15:H,base=new THREE.Color(TH.cat[s.cat]||TH.cat.servicios);
  const sh=new THREE.Shape(P.map(([x,z])=>new THREE.Vector2(x,-z)));
  let cx=0,cz=0,a2=0;for(let i=0;i<P.length;i++){const [x1,z1]=P[i],[x2,z2]=P[(i+1)%P.length],c=x1*z2-x2*z1;a2+=c;cx+=(x1+x2)*c;cz+=(z1+z2)*c}cx/=3*a2;cz/=3*a2;
  const m=new THREE.Mesh(ext(sh,h,0),mat(base.clone(),{roughness:.8,transparent:true,emissive:C.act.clone(),emissiveIntensity:0}));
  m.castShadow=m.receiveShadow=true;
  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,30),new THREE.LineBasicMaterial({color:TH.edge,transparent:true,opacity:TH.edgeO}));m.add(edge);
  m.userData={s,base,h,y:0,v:0,ty:0,op:1,tOp:1,mix:0,tMix:0,area:Math.abs(a2/2),cx,cz,edge};
+ // entradas señaladas: puerta de vidrio, tapete y un letrero que dice a qué zona llevan
+ for(const e of s.doors){const d=new THREE.Mesh(new THREE.BoxGeometry(4.6,1.8,.12),doorM),k=new THREE.Mesh(new THREE.BoxGeometry(4.6,.05,1.3),matM);d.position.set(+e.x,.9,+e.z+.06);k.position.set(+e.x,.03,+e.z+.8);k.receiveShadow=true;d.raycast=k.raycast=()=>{};m.add(d);groups[s.floor].add(k);
+  const el=document.createElement('div');el.className='door';$('labels').appendChild(el);DOORS.push({s,e,el,m})}
  // pantalla: panel alto y delgado, con el vidrio encendido al frente
  if(s.pan){const X=P.map(p=>p[0]),Z=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),a=new THREE.Mesh(new THREE.BoxGeometry(x1-x0-.2,1.5,.04),panM);a.position.set((x0+x1)/2,1.4,Math.max(...Z)+.02);a.raycast=()=>{};m.add(a)}
  // burbujas: mostrador bajo con su aviso atrás
@@ -498,7 +506,7 @@ const HM={pot:mat('#d9c3a6',{roughness:.7}),soil:mat('#7a6656'),trunk:mat('#8a6b
  screen:new THREE.MeshStandardMaterial({color:0x2b241f,emissive:0xff5b2e,emissiveIntensity:.25})};
 const put=(g,geo,m,x,y,z,ry=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.y=ry;o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
 const FISH=[],WAVES=[],swim=(f,t)=>{const a=f.k+t*f.w,d=Math.sign(f.w);f.o.position.set(f.cx+Math.cos(a)*f.rx,.5,f.cz+Math.sin(a)*f.rz);f.o.rotation.y=Math.atan2(-Math.cos(a)*f.rz*d,-Math.sin(a)*f.rx*d);f.t.rotation.y=Math.sin(t*7+f.k)*.35};
-// Piso 1 (plano real): fuentes con peces, ascensor panorámico, escaleras, rampa del supermercado e información
+// Piso 1 (plano real): fuentes con peces, ascensor panorámico, escaleras e información
 {const g=groups[0],bx=(x0,z0,x1,z1,h,m,y=0)=>put(g,new THREE.BoxGeometry(x1-x0,h,z1-z0),m,(x0+x1)/2,y+h/2,(z0+z1)/2);
  const glassM=new THREE.MeshStandardMaterial({color:0xcfe3ea,transparent:true,opacity:.35,roughness:.1,depthWrite:false}),stepM=mat('#b9aea4',{roughness:.8}),escM=mat('#8d8178',{roughness:.6});
  // plataformas de madera donde van las burbujas
@@ -522,7 +530,6 @@ const FISH=[],WAVES=[],swim=(f,t)=>{const a=f.k+t*f.w,d=Math.sign(f.w);f.o.posit
  for(const [x,za,zb] of [[26.7,30.4,24.8],[29,19,24.5]]){const rise=2.6,l=Math.abs(zb-za),e=new THREE.Group();put(e,new THREE.BoxGeometry(1.4,.3,Math.hypot(l,rise)),escM,0,0,0);
   for(const sx of [-.72,.72])put(e,new THREE.BoxGeometry(.07,.8,Math.hypot(l,rise)),glassM,sx,.5,0);
   e.position.set(x,rise/2,(za+zb)/2);e.rotation.x=(zb<za?1:-1)*Math.atan2(rise,l);g.add(e)}
- for(const z of [-7.6,-5.8])bx(-19.9,z-.7,-3.4,z+.7,.16,escM);for(const z of [-8.4,-6.7,-5])bx(-19.9,z-.05,-3.4,z+.05,.9,glassM); // rampa
  bx(-28.3,13.5,-25.9,14.4,1.05,mat('#ffffff',{roughness:.5}));bx(-28.4,13.4,-25.8,14.5,.08,HM.wood,1.05)} // información, a espaldas de la escalera
 // tótem de directorio junto a "Estás aquí"
 {const t=new THREE.Group();t.position.set(PINS[0][0]+2.2,0,PINS[0][1]+.4);groups[0].add(t);put(t,HG.totem,mat('#ffffff',{roughness:.5}),0,1.05,0);const s=put(t,new THREE.BoxGeometry(.72,1.1,.02),HM.screen,0,1.35,.15)}
@@ -535,7 +542,7 @@ window.setStyle=name=>{if(!THEMES[name])return;TH=window.THcur=THEMES[name];try{
  C.dim.set(TH.dim);ground.material.color.set(TH.ground);wallM.color.set(TH.wall);
  for(const f of LVS){const m=slabs[f].material;m[0].map.dispose();m[0].map=slabTex(f);m[0].color.set(TH.slab);m[0].needsUpdate=true;m[1].color.set(TH.side)}
  servM.color.set(TH.side);freeM.color.set(TH.slab);
- for(const m of meshes){const u=m.userData;u.base.set(TH.cat[u.s.cat]||'#e4d0b9');u.edge.material.color.set(TH.edge)}
+ for(const m of meshes){const u=m.userData;u.base.set(TH.cat[u.s.cat]||TH.cat.servicios);u.edge.material.color.set(TH.edge)}
  stage.style.background=TH.bg;document.body.dataset.map=TH.dark?'dark':'light';
  document.querySelectorAll('#styles button').forEach(b=>b.setAttribute('aria-pressed',THEMES[b.dataset.t]===TH));$('stname').textContent=TH[state.lang]};
 $('styles').insertAdjacentHTML('beforeend',Object.entries(THEMES).map(([k,t])=>`<button class="press" data-t="${k}" aria-label="${t.es} / ${t.en}" title="${t.es}" style="--a:${t.sw[0]};--b:${t.sw[1]}"></button>`).join(''));
@@ -615,6 +622,9 @@ function frame(now){
   g.localToWorld(v.set(0,3.8,0));v.project(camera);you.textContent=L().you;
   if(!(v.z<1&&place(you,(v.x+1)/2*W2,(1-v.y)/2*H2,true)))you.style.display='none'}
  const zs=[];for(const z of ZONES){if(z.f!==state.floor){z.el.style.display='none';continue}z.el.textContent=L().zone[z.k];zs.push(z)}
+ for(const d of DOORS){const {s,e,el,m}=d;if(s.floor!==state.floor){el.style.display='none';continue}
+  if(d.lang!==state.lang){d.lang=state.lang;el._w=0;el.innerHTML=`<small>${esc(L().door)} ${esc(s.name)}</small><b>${esc(e.lleva[state.lang==='en'?1:0]||e.lleva[0])}</b>`}
+  m.localToWorld(v.set(+e.x,H+.1,+e.z-5)).project(camera);if(!(v.z<1&&place(el,(v.x+1)/2*W2,(1-v.y)/2*H2,true)))el.style.display='none'}
  for(const m of order){const u=m.userData;m.localToWorld(v.set(u.cx,u.h+.5,u.cz));v.project(camera);
   // si un nombre se tapa con otro: en computador queda solo el logo, y en celular se esconde hasta acercar.
   // Los buscados y el elegido siempre se ven completos
