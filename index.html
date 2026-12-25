@@ -464,8 +464,8 @@ for(const f of LVS){
  FREE.sort((a,b)=>b.a-a.a); // si dos números se tapan, gana el local más grande
 }
 // "Estás aquí"
-// un marcador en la entrada y otro en el punto de información
-const PINS=[[-27.1,40],[-27.1,15.4]],pinM=mat(0x2b241f,{roughness:.5});
+// un marcador en el punto de información (para otra pantalla, agrega aquí su punto [x, z])
+const PINS=[[-27.1,15.4]],pinM=mat(0x2b241f,{roughness:.5});
 const pins=PINS.map(([x,z])=>{const g=new THREE.Group();
  const head=new THREE.Mesh(new THREE.SphereGeometry(.85,24,16),pinM);head.position.y=2.6;
  const cone=new THREE.Mesh(new THREE.ConeGeometry(.85,1.7,24),pinM);cone.rotation.x=Math.PI;cone.position.y=1.5;
@@ -531,8 +531,8 @@ const FISH=[],WAVES=[],swim=(f,t)=>{const a=f.k+t*f.w,d=Math.sign(f.w);f.o.posit
   for(const sx of [-.72,.72])put(e,new THREE.BoxGeometry(.07,.8,Math.hypot(l,rise)),glassM,sx,.5,0);
   e.position.set(x,rise/2,(za+zb)/2);e.rotation.x=(zb<za?1:-1)*Math.atan2(rise,l);g.add(e)}
  bx(-28.3,13.5,-25.9,14.4,1.05,mat('#ffffff',{roughness:.5}));bx(-28.4,13.4,-25.8,14.5,.08,HM.wood,1.05)} // información, a espaldas de la escalera
-// tótem de directorio junto a "Estás aquí"
-{const t=new THREE.Group();t.position.set(PINS[0][0]+2.2,0,PINS[0][1]+.4);groups[0].add(t);put(t,HG.totem,mat('#ffffff',{roughness:.5}),0,1.05,0);const s=put(t,new THREE.BoxGeometry(.72,1.1,.02),HM.screen,0,1.35,.15)}
+// tótem de directorio en la entrada principal
+{const t=new THREE.Group();t.position.set(-24.9,0,40.4);groups[0].add(t);put(t,HG.totem,mat('#ffffff',{roughness:.5}),0,1.05,0);const s=put(t,new THREE.BoxGeometry(.72,1.1,.02),HM.screen,0,1.35,.15)}
 // baños y ascensores, como en un mapa
 const SVC=[[0,-27.1,14,'info'],[0,44,8,'wc'],[0,-27.1,1.4,'lift'],[0,28,25,'esc'],[0,-28.2,11.4,'esc']].map(([f,x,z,k])=>{const el=document.createElement('div');el.className='svc';
  el.innerHTML=`<i>${{info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.2"/><rect x="10" y="10" width="4" height="10" rx="1.5"/></svg>',wc:'<svg viewBox="0 0 24 24"><circle cx="7.5" cy="4.5" r="1.8"/><circle cx="16.5" cy="4.5" r="1.8"/><path d="M5 9h5l-.5 6H9v5H6v-5h-.5zM14.5 9h4l2 7h-2v4h-4v-4h-2z"/></svg>',lift:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 10l3-3 3 3zM9 14l3 3 3-3z"/></svg>',esc:'<svg viewBox="0 0 24 24"><path d="M3 19h5l8-12h5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>'}[k]}</i>`;
