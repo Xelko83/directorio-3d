@@ -241,7 +241,7 @@ const STORES=(Array.isArray(window.TIENDAS)?window.TIENDAS:[]).filter((t,i)=>{
  const local=txt(t.local),u=local.split('/').map(x=>x.trim()).filter(Boolean),W={l:local,p:txt(t.pisoReal),h:txt(t.horario),t:txt(t.telefono),ig:txt(t.instagram),w:txt(t.web),u:txt(t.ficha),f:txt(t.foto)};
  const has=W.h||W.t||W.ig||W.w||W.u||W.f;
  return {id:'s'+i,name:txt(t.nombre),cat,desc:{es:d[0]||'',en:d[1]||d[0]||''},floor:+t.pisoMapa-1,local,short:u.length?u[0]+(u.length>1?' +'+(u.length-1):''):'',
-  logo:txt(t.logo)||null,stand:t.stand===true,pan:t.pantalla===true,doors:(Array.isArray(t.entradas)?t.entradas:[]).filter(e=>e&&isFinite(e.x)&&isFinite(e.z)&&Array.isArray(e.lleva)),poly:t.forma.map(p=>[+p[0],+p[1]]),bono:t.bono===true||/^(si|sí|true|1)$/i.test(txt(t.bono)),palabras:(Array.isArray(t.palabras)?t.palabras.join(','):txt(t.palabras)),
+  logo:txt(t.logo)||null,stand:t.stand===true,pan:t.pantalla===true,rev:t.alReves===true,doors:(Array.isArray(t.entradas)?t.entradas:[]).filter(e=>e&&isFinite(e.x)&&isFinite(e.z)&&Array.isArray(e.lleva)),poly:t.forma.map(p=>[+p[0],+p[1]]),bono:t.bono===true||/^(si|sí|true|1)$/i.test(txt(t.bono)),palabras:(Array.isArray(t.palabras)?t.palabras.join(','):txt(t.palabras)),
   web:has?W:null}});
 if(SKIP.length){console.warn('tiendas.js: no se muestran',SKIP);
  if(location.protocol==='file:'||/[?&]editar\b/.test(location.search))document.addEventListener('DOMContentLoaded',()=>document.body.insertAdjacentHTML('afterbegin','<div onclick="this.remove()" style="position:fixed;inset:12px 12px auto;z-index:99;background:#7a4b00;color:#fff;padding:12px 16px;border-radius:12px;font:600 14px/1.4 system-ui;cursor:pointer"><b>Estas tiendas de tiendas.js no se muestran:</b><br>'+SKIP.map(x=>x.replace(/[&<>]/g,'')).join('<br>')+'<br><small>(Este aviso solo lo ves tú, en tu computador. Toca para cerrarlo.)</small></div>'))}
@@ -488,10 +488,10 @@ for(const s of STORES){
  for(const e of s.doors){const d=new THREE.Mesh(new THREE.BoxGeometry(4.6,1.8,.12),doorM),k=new THREE.Mesh(new THREE.BoxGeometry(4.6,.05,1.3),matM);d.position.set(+e.x,.9,+e.z+.06);k.position.set(+e.x,.03,+e.z+.8);k.receiveShadow=true;d.raycast=k.raycast=()=>{};m.add(d);groups[s.floor].add(k);
   const el=document.createElement('div');el.className='door';$('labels').appendChild(el);DOORS.push({s,e,el,m})}
  // pantalla: panel alto y delgado, con el vidrio encendido al frente
- if(s.pan){const X=P.map(p=>p[0]),Z=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),a=new THREE.Mesh(new THREE.BoxGeometry(x1-x0-.2,1.5,.04),panM);a.position.set((x0+x1)/2,1.4,Math.max(...Z)+.02);a.raycast=()=>{};m.add(a)}
+ if(s.pan){const X=P.map(p=>p[0]),Z=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),a=new THREE.Mesh(new THREE.BoxGeometry(x1-x0-.16,1.95,.04),panM);a.position.set((x0+x1)/2,1.22,Math.max(...Z)+.02);a.raycast=()=>{};m.add(a)}
  // burbujas: mostrador bajo con su aviso atrás
  else if(s.stand){const X=P.map(p=>p[0]),Z=P.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z),wide=x1-x0>z1-z0;
-  const a=new THREE.Mesh(wide?new THREE.BoxGeometry(x1-x0,1.1,.16):new THREE.BoxGeometry(.16,1.1,z1-z0),m.material);a.position.set(wide?(x0+x1)/2:x1-.08,h+.55,wide?z0+.08:(z0+z1)/2);a.castShadow=true;a.raycast=()=>{};m.add(a)}
+  const a=new THREE.Mesh(wide?new THREE.BoxGeometry(x1-x0,.6,.16):new THREE.BoxGeometry(.16,.6,z1-z0),m.material);a.position.set(wide?(x0+x1)/2:x1-.08,h+.3,wide?(s.rev?z1-.08:z0+.08):(z0+z1)/2);a.castShadow=true;a.raycast=()=>{};m.add(a)}
  groups[s.floor].add(m);meshes.push(m);
  const el=document.createElement('button');el.className='ml';el.tabIndex=-1;el.dataset.id=s.id;
  el.innerHTML=(s.logo?`<img src="${esc(s.logo)}" alt="" data-s="${s.id}">`:`<i>${svg(s.cat)}</i>`)+`<span>${esc(s.name)}</span>`;
