@@ -70,7 +70,7 @@ Cada tienda ocupa **una línea**. Esta es la de Koaj, partida en varias líneas 
 | `categoria` | Una de estas, **exactamente así** (en minúscula y sin tilde): `ropa`, `calzado`, `comida`, `salud`, `belleza`, `hogar`, `tecnologia`, `regalos`, `servicios`, `entretenimiento`. Si no sabes qué vende, déjala vacía (`""`): sale en el mapa sin categoría. |
 | `bono` | `true` si la tienda recibe el **Bono Regalo** del centro comercial, `false` si no. Va **sin comillas**. La ficha lo muestra en verde («Recibe el Bono Regalo») o en gris, y el botón **Reciben Bono Regalo** de la izquierda filtra solo las que sí. Si falta, cuenta como `false`. |
 | `stand` | `true` si es una **burbuja** o stand en medio del pasillo: se dibuja bajita y la ficha dice «Burbuja». Si es un local normal, no hace falta ponerlo. Va **sin comillas**. |
-| `alReves` (opcional) | `true` si la burbuja atiende hacia el fondo del mapa: su aviso se dibuja del otro lado. Va **sin comillas**. |
+| `alReves` (opcional) | `true` para dibujar el aviso de la burbuja en el lado contrario (por ejemplo, si está espalda con espalda con otra). Va **sin comillas**. |
 | `pantalla` | `true` si es solo una **pantalla** publicitaria y no un puesto: se dibuja como un panel alto y delgado y la ficha dice «Pantalla». Va **sin comillas**. |
 | `pisoMapa` | `1` para que salga en el mapa. Las que tienen `2` quedan guardadas pero **no se muestran**, hasta tener el plano real del piso 2. Va **sin comillas**. |
 | `local` | El número de local, como texto. Si son varios: `"L2-48 / L2-49"`. |
