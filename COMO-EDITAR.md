@@ -126,7 +126,8 @@ La búsqueda está pensada para cualquier persona, incluidos adultos mayores que
 - **El nombre de la tienda**, aunque se escriba sin tildes, con otras mayúsculas o en plural.
 - **Palabras de todos los días.** Al buscar `zapatos` salen las tiendas de calzado; con `pastillas` o `la presión`, las droguerías;
   con `sacar plata` o `cobrar la pensión`, los bancos; con `tinto` u `onces`, las de comida.
-  Estas palabras están **al final de `tiendas.js`**, en el bloque `window.PALABRAS`, con una lista por categoría.
+  Estas palabras están **al final de `tiendas.js`**, en el bloque `window.PALABRAS`, con una lista por categoría. **No borres ese bloque:** sin él, buscar «zapatos» o «tenis» no da nada.
+  Ahí van solo las palabras que valen para **toda** la categoría. Lo que vende una tienda en particular (como «cajero» o «nevera») va en su campo `palabras`.
   Para agregar una palabra, escríbela entre comillas y sepárala de las demás con una coma. Por ejemplo:
   `calzado: ["zapatos", "tenis", "guayos"],`
 - **Frases completas.** `dónde venden zapatos` o `quiero comprar tenis` funcionan igual que `zapatos` o `tenis`:

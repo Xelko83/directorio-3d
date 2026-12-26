@@ -67,6 +67,7 @@ li.st small{color:var(--ink2);font-size:13px;white-space:nowrap;font-variant-num
 .search input{width:100%;height:50px;border-radius:16px;border:2px solid var(--line);background:var(--ground);padding:0 14px 0 44px;font-size:16px;font-weight:700}
 .search input::placeholder{color:var(--ink2)}
 .search input:focus{outline:0;border-color:var(--act);background:#fff}
+.top .msg{display:none}
 .stage{position:relative;flex:1}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -151,6 +152,11 @@ svg{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 }
 @media(max-width:600px){.main{height:calc(100svh - 96px);min-height:460px}.hint{display:none}.rail{gap:8px}.lvls button{height:44px}.lvls i{width:32px;height:32px}.lvls span{display:none}.lvls button{padding:0 7px}.rail{top:10px;right:10px}.mb{width:44px;height:44px}.card{right:12px;bottom:12px;width:calc(100% - 24px);padding:14px}.card p{display:none}.card .ph{height:96px;margin:-14px -14px 10px}.card .wd{font-size:13px;gap:4px 10px}}
 @media(max-width:420px){.cats{grid-template-columns:1fr}.top h2{font-size:22px}}
+@media(max-width:980px){.top .msg:not([hidden]){display:block;width:100%;margin:-6px 0 8px;padding:8px 12px;border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;line-height:1.3}}
+/* celular acostado: el mapa ocupa toda la pantalla */
+@media(max-width:980px) and (max-height:500px) and (orientation:landscape){.main{height:calc(100svh - 28px);min-height:280px}.top{padding:10px 16px 0;gap:8px 16px}.search{width:min(340px,50%);margin-left:auto}.hint{display:none}.card{bottom:10px;max-height:calc(100% - 20px);padding:14px}.card .ph{height:80px;margin:-14px -14px 10px}.mb{width:40px;height:40px}.mapbtns{gap:5px}}
+/* tótem vertical: mapa arriba y lista abajo */
+@media(min-width:981px) and (max-aspect-ratio:4/5){.app{grid-template-columns:1fr;grid-template-rows:minmax(0,56fr) minmax(0,44fr)}.main{order:-1}.cats{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){.press,.hint,.card.show{transition:none;animation:none}}
 </style>
 </head>
@@ -174,6 +180,7 @@ svg{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   <div class="top">
    <div><h2 id="ftitle"></h2><p><span id="fsub"></span><span class="sample" id="t-sample"></span></p></div>
    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off"></label>
+   <p class="msg" id="msg" role="status" hidden></p>
   </div>
   <div class="stage" id="stage">
    <div class="load" id="load">Cargando el modelo 3D…</div>
@@ -219,8 +226,8 @@ const CATS={ropa:['Ropa','Clothing'],calzado:['Calzado y bolsos','Shoes & bags']
 const LV=[{k:'1',es:'Piso 1',en:'Floor 1',ses:'Piso 1',sen:'Floor 1'},{k:'2',es:'Piso 2',en:'Floor 2',ses:'Piso 2',sen:'Floor 2'}];
 const LVS=[0]; // pisos que se muestran. Las tiendas con "pisoMapa":2 quedan guardadas en tiendas.js, sin salir, hasta tener el plano real del piso 2 (entonces: [0,1])
 const T={
- es:{brand:'Directorio',q:'¿Qué buscas hoy?',floors:'Niveles',all:n=>`${n} tiendas`,of:(h,n)=>`<b>${h}</b> de ${n} tiendas`,res:'Tiendas en este nivel',found:n=>n===1?'1 resultado':`${n} resultados`,clear:'Quitar filtro',none:'Nada de eso en este nivel.',nounit:x=>`No hay ninguna tienda en el local «${x}». Revisa el número; también puedes escribirlo como 101, L1-01 o «01 piso 1».`,nothing:x=>`No encontramos «${x}». Prueba con otra palabra, como «zapatos», «pijamas» o «banco», o toca una de las categorías de arriba.`,dym:x=>`¿Quisiste decir ${x}? Te mostramos esos resultados.`,also:l=>`También en ${l}.`,search:'Buscar tienda, producto o local',hint:'Toca un tipo de producto y el centro comercial te responde',you:'Estás aquí',sample:['Plano real'],zone:{entry:'Entrada principal',info:'Información',stairs:'↑ Piso 2 · ↓ Sótano 1'},local:'Local',stand:'Burbuja',pan:'Pantalla',door:'Entrada',go:'Ir a ese nivel',close:'Cerrar',bono:'Reciben Bono Regalo',bonoSi:'Recibe el Bono Regalo del centro comercial',bonoNo:'No recibe el Bono Regalo',fail:'No se pudo cargar el mapa 3D. Revisa que la carpeta libs esté junto a este archivo.',nogl:'Este navegador tiene el 3D desactivado. Abre el archivo con Chrome o Edge y activa la aceleración por hardware en la configuración.'},
- en:{brand:'Directory',q:'What are you looking for?',floors:'Levels',all:n=>`${n} stores`,of:(h,n)=>`<b>${h}</b> of ${n} stores`,res:'Stores on this level',found:n=>n===1?'1 result':`${n} results`,clear:'Clear filter',none:'Nothing like that on this level.',nounit:x=>`No store in unit “${x}”. Check the number; you can also type it as 101, L1-01 or “01 floor 1”.`,nothing:x=>`We couldn't find “${x}”. Try another word, like “shoes”, “pajamas” or “bank”, or tap one of the categories above.`,dym:x=>`Did you mean ${x}? Showing those results.`,also:l=>`Also on ${l}.`,search:'Search a store, product or unit',hint:'Tap a product type and the mall answers',you:'You are here',sample:['Real floor plan'],zone:{entry:'Main entrance',info:'Information',stairs:'↑ Floor 2 · ↓ Basement 1'},local:'Unit',stand:'Kiosk',pan:'Screen',door:'Entrance',go:'Go to that level',close:'Close',bono:'Take the Gift Voucher',bonoSi:'Takes the mall Gift Voucher',bonoNo:'Does not take the Gift Voucher',fail:'The 3D map could not load. Make sure the libs folder is next to this file.',nogl:'3D is turned off in this browser. Open the file in Chrome or Edge and turn on hardware acceleration in settings.'}
+ es:{brand:'Directorio',q:'¿Qué buscas hoy?',floors:'Niveles',all:n=>`${n} tiendas`,of:(h,n)=>`<b>${h}</b> de ${n} tiendas`,res:'Tiendas en este nivel',found:n=>n===1?'1 resultado':`${n} resultados`,clear:'Quitar filtro',none:'Nada de eso en este nivel.',nounit:x=>`No hay ninguna tienda en el local «${x}». Revisa el número; también puedes escribirlo como 101, L1-01 o «01 piso 1».`,nothing:x=>`No encontramos «${x}». Prueba con otra palabra, como «zapatos», «pijamas» o «banco», o toca una de las categorías de arriba.`,dym:x=>`¿Quisiste decir ${x}? Te mostramos esos resultados.`,also:l=>`También en ${l}.`,search:'Buscar tienda, producto o local',hint:'Toca un tipo de producto y el centro comercial te responde',you:'Estás aquí',sample:['Plano real'],zone:{entry:'Entrada principal',info:'Información',stairs:'↑ Piso 2 · ↓ Sótano 1'},local:'Local',stand:'Burbuja',pan:'Pantalla',door:'Entrada',nofloor:()=>'Por ahora el mapa solo muestra el piso 1.',serv:{wc:'Los baños están al lado de Studio F, por el pasillo de Quest.',lift:'El ascensor está en el pasillo de la entrada principal, detrás del punto de información.',esc:'La escalera está frente al ascensor, en el pasillo de la entrada principal. Las escaleras eléctricas están entre Samaos y Quest.',info:'El punto de información está en el pasillo de la entrada principal, donde dice «Estás aquí».',entry:'La entrada principal está entre Spring Step y Bella Piel.'},go:'Ir a ese nivel',close:'Cerrar',bono:'Reciben Bono Regalo',bonoSi:'Recibe el Bono Regalo del centro comercial',bonoNo:'No recibe el Bono Regalo',fail:'No se pudo cargar el mapa 3D. Revisa que la carpeta libs esté junto a este archivo.',nogl:'Este navegador tiene el 3D desactivado. Abre el archivo con Chrome o Edge y activa la aceleración por hardware en la configuración.'},
+ en:{brand:'Directory',q:'What are you looking for?',floors:'Levels',all:n=>`${n} stores`,of:(h,n)=>`<b>${h}</b> of ${n} stores`,res:'Stores on this level',found:n=>n===1?'1 result':`${n} results`,clear:'Clear filter',none:'Nothing like that on this level.',nounit:x=>`No store in unit “${x}”. Check the number; you can also type it as 101, L1-01 or “01 floor 1”.`,nothing:x=>`We couldn't find “${x}”. Try another word, like “shoes”, “pajamas” or “bank”, or tap one of the categories above.`,dym:x=>`Did you mean ${x}? Showing those results.`,also:l=>`Also on ${l}.`,search:'Search a store, product or unit',hint:'Tap a product type and the mall answers',you:'You are here',sample:['Real floor plan'],zone:{entry:'Main entrance',info:'Information',stairs:'↑ Floor 2 · ↓ Basement 1'},local:'Unit',stand:'Kiosk',pan:'Screen',door:'Entrance',nofloor:()=>'For now the map only shows floor 1.',serv:{wc:'The restrooms are next to Studio F, down the hallway by Quest.',lift:'The elevator is in the main entrance hallway, behind the information point.',esc:'The stairs are across from the elevator, in the main entrance hallway. The escalators are between Samaos and Quest.',info:'The information point is in the main entrance hallway, where it says “You are here”.',entry:'The main entrance is between Spring Step and Bella Piel.'},go:'Go to that level',close:'Close',bono:'Take the Gift Voucher',bonoSi:'Takes the mall Gift Voucher',bonoNo:'Does not take the Gift Voucher',fail:'The 3D map could not load. Make sure the libs folder is next to this file.',nogl:'3D is turned off in this browser. Open the file in Chrome or Edge and turn on hardware acceleration in settings.'}
 };
 const H=2.2,GAP=6,SLAB=.6;
 // Piso 1: plano real del centro comercial. "units" son sus locales; los que no tienen tienda en tiendas.js salen en gris.
@@ -246,7 +253,7 @@ const STORES=(Array.isArray(window.TIENDAS)?window.TIENDAS:[]).filter((t,i)=>{
 if(SKIP.length){console.warn('tiendas.js: no se muestran',SKIP);
  if(location.protocol==='file:'||/[?&]editar\b/.test(location.search))document.addEventListener('DOMContentLoaded',()=>document.body.insertAdjacentHTML('afterbegin','<div onclick="this.remove()" style="position:fixed;inset:12px 12px auto;z-index:99;background:#7a4b00;color:#fff;padding:12px 16px;border-radius:12px;font:600 14px/1.4 system-ui;cursor:pointer"><b>Estas tiendas de tiendas.js no se muestran:</b><br>'+SKIP.map(x=>x.replace(/[&<>]/g,'')).join('<br>')+'<br><small>(Este aviso solo lo ves tú, en tu computador. Toca para cerrarlo.)</small></div>'))}
 const state={floor:0,cats:new Set(),bono:false,q:'',eff:'',sug:null,sel:null,lang:'es'};
-try{const s=JSON.parse(localStorage.getItem('mall3d')||'{}');if(LVS.includes(s.floor))state.floor=s.floor;if(Array.isArray(s.cats))s.cats.forEach(c=>CATS[c]&&state.cats.add(c));if(s.lang==='en')state.lang='en';if(s.bono===true)state.bono=true}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('mall3d')||'{}');if(LVS.includes(s.floor))state.floor=s.floor;if(Array.isArray(s.cats))s.cats.forEach(c=>CATS[c]&&STORES.some(x=>x.cat===c)&&state.cats.add(c));if(s.lang==='en')state.lang='en';if(s.bono===true)state.bono=true}catch(e){}
 const save=()=>{try{localStorage.setItem('mall3d',JSON.stringify({floor:state.floor,cats:[...state.cats],bono:state.bono,lang:state.lang}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -292,8 +299,13 @@ const parseUnit=q=>{if(!/\d/.test(q))return null;let t=' '+q.replace(/[#.,]/g,' 
  if(m)return {k:m[1]||k,f,n:m[2].replace(/^(\d)(?![\d])/,'0$1')};
  if(!t&&f!=null)return {k,f,n:null};
  return null};
-const unitMatch=(s,u)=>s.units.some(x=>(u.n==null||x.n===u.n)&&(u.f==null||x.f===u.f)&&(u.k==='s'||u.k==='b'?x.k===u.k:x.k!=='s'));
-const qMatch=(s,q)=>{if(!q)return true;const u=parseUnit(q);if(u)return unitMatch(s,u)||s.nm.includes(q);if(s.hay.includes(q))return true;let str=' '+keyw(q).join(' ')+' ';if(!str.trim())return false;
+const unitMatch=(s,u)=>u.n==null&&!u.k?.match(/^[sb]$/)?s.floor+1===u.f:s.units.some(x=>(u.n==null||x.n===u.n)&&(u.f==null||x.f===u.f)&&(u.k==='s'||u.k==='b'?x.k===u.k:x.k!=='s'));
+// «tiendas» o «locales» a secas: se muestran todas
+const ALLQ=/^(?:(?:todas?|todos?|las?|los|ver) )*(?:tiendas?|almacen(?:es)?|locales|stores?|shops?)$/;
+// Servicios que no son tiendas: se responde dónde quedan en vez de adivinar una tienda
+const SERVQ=[[/^(?:ban(?:o|os|itos?)|sanitarios?|wc|toilets?|restrooms?|bathrooms?)$/,'wc'],[/^(?:ascensor(?:es)?|elevador(?:es)?|elevators?|lifts?)$/,'lift'],[/^(?:escaleras?|stairs|escalators?)$/,'esc'],[/^(?:informacion|info|information)$/,'info'],[/^(?:entradas?|salidas?|entrance|exit)$/,'entry']];
+const servOf=q=>{const k=keyw(q);if(!k.length)return null;for(const [r,id] of SERVQ)if(toks(q).some(w=>r.test(w))&&toks(q).every(w=>r.test(w)||STOP.has(w)||/^(?:electricas?|punto|principal|where|is|the|are)$/.test(w)))return id;return null};
+const qMatch=(s,q)=>{if(!q||ALLQ.test(q))return true;if(!toks(q).length||servOf(q))return false;const u=parseUnit(q);if(u)return unitMatch(s,u)||s.nm.includes(q);if(s.hay.includes(q))return true;let str=' '+keyw(q).join(' ')+' ';if(!str.trim())return false;
  for(const p of s.phrases)if(str.includes(' '+p+' '))str=str.replace(' '+p+' ',' ');
  return str.trim().split(' ').filter(Boolean).every(t=>{for(const w of s.words)if(w===t||(t.length>=3&&w.startsWith(t)))return true;return false})};
 // Distancia de edición: cuántas letras hay que agregar, quitar, cambiar o voltear para pasar de a a b
@@ -302,13 +314,15 @@ const dist=(a,b)=>{const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const
   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]};
 // Candidatos para "¿Quisiste decir?": nombres de tiendas, palabras de producto y categorías
 const SUG=(()=>{const m=new Map();const add=(label,key)=>{key=key.replace(/[^a-z0-9ñ]/g,'');if(key.length>=3&&!m.has(key))m.set(key,label)};
- for(const s of STORES){add(s.name,norm(s.name));for(const w of toks(s.name))if(w.length>=4)add(s.name,w)}
+ for(const s of STORES){add(s.name,norm(s.name));for(const w of toks(s.name))if(w.length>=4)add(s.name,w);for(const w of s.palabras.split(',').map(txt))if(w)add(w,norm(w))}
  for(const c in CATS){add(CATS[c][0],norm(CATS[c][0]));for(const w of PAL[c]||[])add(w,norm(w))}return [...m]})();
 const closest=q=>{const k=q.replace(/[^a-z0-9ñ]/g,'');if(k.length<3)return null;
  let best=null,bd=99;for(const [key,label] of SUG){let d=dist(k,key);for(let L=k.length-1;L<=k.length+2;L++)if(key.length>L)d=Math.min(d,dist(k,key.slice(0,L))+.5);
   if(d<bd){bd=d;best=label}}return bd<=Math.max(1,Math.round(k.length*.34))?best:null};
 const any=q=>STORES.some(s=>qMatch(s,q));
-const suggest=q=>{if(!q||any(q)||parseUnit(q)||toks(q).every(w=>STOP.has(w)))return null;
+// Palabras bien escritas de tiendas guardadas que aún no salen en el mapa («vuelos», «casino»): no se «corrigen» a otra cosa
+const HID=new Set((Array.isArray(window.TIENDAS)?window.TIENDAS:[]).flatMap(t=>t&&typeof t==='object'?[t.nombre,...String(t.palabras||'').split(',')]:[]).map(x=>norm(txt(x))).filter(Boolean));
+const suggest=q=>{if(!q||HID.has(q)||any(q)||parseUnit(q)||servOf(q)||toks(q).every(w=>STOP.has(w)))return null;
  // 1) todo lo escrito junto ("arturo cale" → Arturo Calle)
  const all=closest(q);if(all&&any(norm(all)))return all;
  // 2) palabra por palabra, sin las de relleno ("donde venden sapatos" → zapatos)
@@ -338,8 +352,10 @@ $('q').oninput=e=>{state.q=norm(e.target.value.trim());state.sel=null;jump();upd
 $('list').addEventListener('click',e=>{const b=e.target.closest('.sug');if(!b)return;$('q').value=b.dataset.v;state.q=norm(b.dataset.v);state.sel=null;jump();update()});
 $('fbono').onclick=()=>{state.bono=!state.bono;state.sel=null;jump();update()};
 $('clear').onclick=()=>{state.cats.clear();state.bono=false;state.q='';$('q').value='';state.sel=null;update()};
-$('list').onclick=e=>{const li=e.target.closest('li.st');if(li)select(li.dataset.id)};
-$('list').onkeydown=e=>{const li=e.target.closest('li.st');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(li.dataset.id)}};
+// en celular y tableta la lista queda debajo del mapa: al escoger una tienda se vuelve a mostrar el mapa
+const showMap=()=>{const m=document.querySelector('.main');if(state.sel&&m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('list').onclick=e=>{const li=e.target.closest('li.st');if(li){select(li.dataset.id);showMap()}};
+$('list').onkeydown=e=>{const li=e.target.closest('li.st');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(li.dataset.id);showMap()}};
 $('cx').onclick=()=>select(null);
 $('cgo').onclick=()=>{const s=STORES.find(x=>x.id===state.sel);if(s)setFloor(s.floor,s.id)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.sel)select(null)});
@@ -365,14 +381,18 @@ function update(){
  $('count').textContent=filtering()?t.found(hits.length):t.res;
  $('clear').hidden=!filtering();
  const row=s=>`<li class="st${filtering()?' hit':''}${s.id===state.sel?' on':''}" tabindex="0" data-id="${s.id}"><i class="${s.logo?'lg':''}">${ico(s)}</i><b>${esc(s.name)}</b><small>${s.pan?t.pan+' ':s.stand?t.stand+' ':''}${esc(s.short)}</small></li>`;
- let html=(state.sug?`<li class="note dym">${t.dym(`<button class="sug" data-v="${esc(state.sug)}">${esc(state.sug)}</button>`)}</li>`:'')+(hits.length?hits.map(row).join(''):`<li class="note">${state.q&&!state.sug&&!any(state.q)?esc((parseUnit(state.q)?t.nounit:t.nothing)($('q').value.trim())):t.none}</li>`);
+ let html=(state.sug?`<li class="note dym">${t.dym(`<button class="sug" data-v="${esc(state.sug)}">${esc(state.sug)}</button>`)}</li>`:'')+(hits.length?hits.map(row).join(''):`<li class="note">${servOf(state.q)?esc(t.serv[servOf(state.q)]):state.q&&!state.sug&&!any(state.q)?esc((parseUnit(state.q)?(parseUnit(state.q).n==null?t.nofloor:t.nounit):t.nothing)($('q').value.trim())):t.none}</li>`);
  if(filtering()){const other=LVS.filter(f=>f!==state.floor).map(f=>[f,STORES.filter(s=>s.floor===f&&matches(s)).length]).filter(x=>x[1]);
   if(other.length)html+=`<li class="note">${t.also(other.map(([f,n])=>`<b>${lvn(f)}</b> (${n})`).join(state.lang==='es'?' y ':' and '))}</li>`}
- $('list').innerHTML=html;
+ // en celular la lista queda debajo del mapa: el aviso de la búsqueda se repite junto al buscador
+ {const m=state.q&&html.match(/^<li class="note[^>]*>(.*?)<\/li>/);$('msg').hidden=!m;$('msg').textContent='';if(m){$('msg').innerHTML=m[1].replace(/<\/?button[^>]*>/g,'')}}
+ // al redibujar la lista, quien usa teclado sigue parado en la misma tienda
+ const fa=document.activeElement,fid=fa&&$('list').contains(fa)&&fa.dataset.id;$('list').innerHTML=html;
+ if(fid){const li=$('list').querySelector('li[data-id="'+fid+'"]');if(li)li.focus({preventScroll:true})}
  $('hint').classList.toggle('off',filtering()||!!state.sel);
  const s=STORES.find(x=>x.id===state.sel);
  $('card').classList.toggle('show',!!s);
- if(s){$('cic').innerHTML=ico(s);$('cic').classList.toggle('lg',!!s.logo);$('cn').textContent=s.name;$('cl').textContent=`${s.web&&s.web.p&&s.web.p!=='Por confirmar'?s.web.p:lvn(s.floor)} · ${[s.pan?t.pan:s.stand?t.stand:t.local,s.local].filter(Boolean).join(' ')}${s.cat?' · '+cn(s.cat):''}`;const w=s.web,es=state.lang==='es',p=s.desc[state.lang];
+ if(s){$('cic').innerHTML=ico(s);$('cic').classList.toggle('lg',!!s.logo);$('cn').textContent=s.name;$('cl').textContent=`${s.web&&s.web.p&&s.web.p!=='Por confirmar'?s.web.p:lvn(s.floor)}${(x=>x?' · '+x:'')([s.pan?t.pan:s.stand?t.stand:s.local?t.local:'',s.local].filter(Boolean).join(' '))}${s.cat?' · '+cn(s.cat):''}`;const w=s.web,es=state.lang==='es',p=s.desc[state.lang];
   $('cp').textContent=w||!p?'':p.charAt(0).toUpperCase()+p.slice(1)+(/[.!?]$/.test(p)?'':'.');$('cp').hidden=!!w||!p;
   $('cbn').className='bn '+(s.bono?'si':'no');$('cbn').innerHTML=(s.bono?'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 4 8 4a2 2 0 0 0 0 4M12 8s1.5-4 4-4a2 2 0 0 1 0 4"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>')+esc(s.bono?t.bonoSi:t.bonoNo);
   $('cph').classList.toggle('on',!!(w&&w.f));$('cph').style.backgroundImage=w&&w.f?`url("${encodeURI(w.f).replace(/["()]/g,c=>'%'+c.charCodeAt(0).toString(16))}")`:'';
@@ -555,6 +575,7 @@ let order=[],flyTo=null;
 const fit=()=>{fit.f=state.floor;const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const was=tall();camera.aspect=w/h;camera.updateProjectionMatrix();if(home.f!=null&&was!==tall())home()};
 const home=()=>{const vf=THREE.MathUtils.degToRad(camera.fov)/2,hf=Math.atan(Math.tan(vf)*camera.aspect);
  const v=tall(),f=state.floor,dir=v?DIR_UP:DIR_H,d=Math.max(52/Math.tan(hf),44/Math.tan(vf))+(v?14:26);
+ controls.maxDistance=Math.max(300,d); // en pantallas muy angostas hay que alejarse más para que quepa todo
  controls.target.set(.8,f*GAP,v?2:7);camera.position.copy(controls.target).addScaledVector(dir,Math.min(controls.maxDistance,d));flyTo=null;home.f=f};
 window.applyScene=()=>{
  if(home.f!==state.floor)home();
