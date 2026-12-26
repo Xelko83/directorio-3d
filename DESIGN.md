@@ -311,3 +311,13 @@ Single-weight line icons on a 24px grid: stroke 1.9, round caps and joins, no fi
 - **Don't** use neutral-black or hard-offset shadows; shadows stay warm and soft.
 - **Don't** add a second accent colour; Sage Foliage is planter decoration, not a UI colour.
 - **Don't** set interface labels lighter than 700 or introduce a second typeface.
+
+## Estilos formales (Blanco, Negro, Azul)
+
+Cada estilo formal define en `THEMES` el mapa, los colores de la página (`ui`) y los materiales (`m3`). El marco nunca se queda en crema y naranja.
+
+- **Blanco:** maqueta de arquitectura en grises fríos. La selección va en grafito azulado `#2f3e50`.
+- **Negro:** carbón neutro, no azul noche. El único acento es dorado mate `#c8a96a`, con texto oscuro encima.
+- **Azul:** azules acero claros. La selección va en azul marino `#17407a`.
+
+Reglas: un solo acento por estilo, reservado para selección, filtros y entradas; los locales se distinguen por claridad del mismo tono, no por colores distintos; todo texto cumple 4.5:1.

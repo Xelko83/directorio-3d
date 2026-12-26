@@ -227,7 +227,7 @@ Antes de empezar, haz una copia de `index.html`. Luego busca con **Ctrl + F** el
 | Los nombres de las categorías | `const CATS=` |
 | Los íconos de las categorías | `const I={` |
 | Los colores de cada categoría en el mapa | `const CAT=`, y también dentro de `const THEMES=` (cada estilo tiene su propio `cat:`) |
-| Los estilos del mapa (Cálido, Noche…) | `const THEMES=` |
+| Los estilos del mapa (Cálido, Blanco, Negro, Azul…) | `const THEMES=` |
 | Los textos de la pantalla (en español y en inglés) | `const T={` |
 | Dónde está el punto "Estás aquí" | `const PINS=` (usa las mismas coordenadas que da el modo editor) |
 
