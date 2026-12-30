@@ -529,11 +529,10 @@ for(const s of STORES){
 }
 // ---- Pasillos con detalle: mobiliario, mesas, fuente, servicios ----
 const HG={pot:new THREE.CylinderGeometry(.75,.6,.7,20),soil:new THREE.CylinderGeometry(.68,.68,.05,20),trunk:new THREE.CylinderGeometry(.08,.11,1.3,8),crown:new THREE.IcosahedronGeometry(1,1),
- totem:new THREE.BoxGeometry(.9,2.1,.28),fish:new THREE.SphereGeometry(.45,12,8),tail:new THREE.ConeGeometry(.24,.4,4),wave:new THREE.RingGeometry(.62,.7,28)};
+ fish:new THREE.SphereGeometry(.45,12,8),tail:new THREE.ConeGeometry(.24,.4,4),wave:new THREE.RingGeometry(.62,.7,28)};
 const HM={pot:mat('#d9c3a6',{roughness:.7}),soil:mat('#7a6656'),trunk:mat('#8a6b52'),crown:mat('#8fb07c',{roughness:1,flatShading:true}),crown2:mat('#a7c08f',{roughness:1,flatShading:true}),
  water:mat('#6fb9cf',{roughness:.25}),koi:mat('#f26a1b',{roughness:.5}),koi2:mat('#fff4ea',{roughness:.5}),
- wood:mat('#b98d62',{roughness:.6}),metal:mat('#5d5550',{roughness:.4,metalness:.3}),
- screen:new THREE.MeshStandardMaterial({color:0x2b241f,emissive:0xff5b2e,emissiveIntensity:.25})};
+ wood:mat('#b98d62',{roughness:.6}),metal:mat('#5d5550',{roughness:.4,metalness:.3})};
 const put=(g,geo,m,x,y,z,ry=0)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.y=ry;o.castShadow=true;o.receiveShadow=true;g.add(o);return o};
 const STM={step:mat('#b9aea4',{roughness:.8}),esc:mat('#8d8178',{roughness:.6})},FISH=[],WAVES=[],swim=(f,t)=>{const a=f.k+t*f.w,d=Math.sign(f.w);f.o.position.set(f.cx+Math.cos(a)*f.rx,.5,f.cz+Math.sin(a)*f.rz);f.o.rotation.y=Math.atan2(-Math.cos(a)*f.rz*d,-Math.sin(a)*f.rx*d);f.t.rotation.y=Math.sin(t*7+f.k)*.35};
 // Piso 1 (plano real): fuentes con peces, ascensor panorámico, escaleras e información
@@ -561,8 +560,6 @@ const STM={step:mat('#b9aea4',{roughness:.8}),esc:mat('#8d8178',{roughness:.6})}
   for(const sx of [-.72,.72])put(e,new THREE.BoxGeometry(.07,.8,Math.hypot(l,rise)),glassM,sx,.5,0);
   e.position.set(x,rise/2,(za+zb)/2);e.rotation.x=(zb<za?1:-1)*Math.atan2(rise,l);g.add(e)}
  bx(-28.3,13.5,-25.9,14.4,1.05,mat('#ffffff',{roughness:.5}));bx(-28.4,13.4,-25.8,14.5,.08,HM.wood,1.05)} // información, a espaldas de la escalera
-// tótem de directorio en la entrada principal
-{const t=new THREE.Group();t.position.set(-24.9,0,40.4);groups[0].add(t);put(t,HG.totem,mat('#ffffff',{roughness:.5}),0,1.05,0);const s=put(t,new THREE.BoxGeometry(.72,1.1,.02),HM.screen,0,1.35,.15)}
 // baños y ascensores, como en un mapa
 const SVC=[[0,-27.1,14,'info'],[0,44,8,'wc'],[0,-27.1,1.4,'lift'],[0,28,25,'esc'],[0,-28.2,11.4,'esc']].map(([f,x,z,k])=>{const el=document.createElement('div');el.className='svc';
  el.innerHTML=`<i>${{info:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.2"/><rect x="10" y="10" width="4" height="10" rx="1.5"/></svg>',wc:'<svg viewBox="0 0 24 24"><circle cx="7.5" cy="4.5" r="1.8"/><circle cx="16.5" cy="4.5" r="1.8"/><path d="M5 9h5l-.5 6H9v5H6v-5h-.5zM14.5 9h4l2 7h-2v4h-4v-4h-2z"/></svg>',lift:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M9 10l3-3 3 3zM9 14l3 3 3-3z"/></svg>',esc:'<svg viewBox="0 0 24 24"><path d="M3 19h5l8-12h5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>'}[k]}</i>`;
